@@ -56,6 +56,12 @@ export function scorePrompt(
   weights: ClassifierWeights = DEFAULT_WEIGHTS,
   thresholds: ClassifierThresholds = DEFAULT_THRESHOLDS,
 ): ScoringResult {
+  // Single domain-term mentions in short prompts (<25 tokens) are topic nouns, not dense complexity.
+  const effectiveDomainDensity =
+    features.domainHitCount === 1 && features.tokenCount < 25
+      ? features.domainTermDensity * 0.25
+      : features.domainTermDensity;
+
   // Normalize each feature to [0, 1].
   // Divisors are set to realistic saturation points, not theoretical maxima.
   const n = {
@@ -67,7 +73,7 @@ export function scorePrompt(
     simpleKeywords: clamp01(features.simpleKeywords / 2),
     constraintCount: clamp01(features.constraintCount / 3),
     structuralDepth: clamp01(features.structuralDepth / 4),
-    domainTermDensity: clamp01(features.domainTermDensity * 20),
+    domainTermDensity: clamp01(effectiveDomainDensity * 20),
     domainHitCount: clamp01(features.domainHitCount / 6),
     formalLanguageScore: clamp01(features.formalLanguageScore / 2),
     systemPrompt: features.systemPrompt ? 1.0 : 0.0,

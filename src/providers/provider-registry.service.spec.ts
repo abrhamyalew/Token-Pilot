@@ -65,7 +65,7 @@ describe('ProviderRegistryService', () => {
     });
     expect(registry.getAdapterForTier('high_alt')).toEqual({
       adapter: adapters.anthropic,
-      model: 'claude-opus-4-8',
+      model: 'claude-fable-5-2',
       provider: 'anthropic',
     });
   });

@@ -4,7 +4,7 @@ import { DeepSeekAdapter } from './deepseek.adapter';
 import { ProviderChatRequest } from './provider.interface';
 
 const request: ProviderChatRequest = {
-  model: 'gpt-5.5-pro',
+  model: 'gpt-6.1-terra',
   messages: [{ role: 'user', content: 'Explain edge caching briefly' }],
   max_tokens: 256,
 };
@@ -13,7 +13,7 @@ describe('estimate-only provider adapters', () => {
   it('OpenAI returns estimate-only responses without an API key', async () => {
     const result = await new OpenAIAdapter().chat(request);
 
-    expect(result.response.model).toBe('gpt-5.5-pro');
+    expect(result.response.model).toBe('gpt-6.1-terra');
     expect(result.response.choices[0].message.content).toContain('Estimate Mode');
     expect(result.usage.prompt_tokens).toBeGreaterThan(0);
   });
@@ -40,10 +40,10 @@ describe('estimate-only provider adapters', () => {
   it('Anthropic returns estimate-only responses without an API key', async () => {
     const result = await new AnthropicAdapter().chat({
       ...request,
-      model: 'claude-opus-4-8',
+      model: 'claude-fable-5-2',
     });
 
-    expect(result.response.model).toBe('claude-opus-4-8');
+    expect(result.response.model).toBe('claude-fable-5-2');
     expect(result.response.choices[0].message.content).toContain('Estimate Mode');
     expect(result.usage.prompt_tokens).toBeGreaterThan(0);
   });
@@ -52,7 +52,7 @@ describe('estimate-only provider adapters', () => {
     const chunks = [];
     for await (const chunk of new AnthropicAdapter().chatStream({
       ...request,
-      model: 'claude-opus-4-8',
+      model: 'claude-fable-5-2',
     })) {
       chunks.push(chunk);
     }
@@ -65,7 +65,7 @@ describe('estimate-only provider adapters', () => {
     await expect(
       new AnthropicAdapter().chat({
         ...request,
-        model: 'claude-opus-4-8',
+        model: 'claude-fable-5-2',
         user_api_keys: { anthropic: 'bad-key' },
       }),
     ).rejects.toThrow();
@@ -74,10 +74,10 @@ describe('estimate-only provider adapters', () => {
   it('DeepSeek returns estimate-only responses without an API key', async () => {
     const result = await new DeepSeekAdapter().chat({
       ...request,
-      model: 'deepseek-v4-flash',
+      model: 'deepseek-flash',
     });
 
-    expect(result.response.model).toBe('deepseek-v4-flash');
+    expect(result.response.model).toBe('deepseek-flash');
     expect(result.response.choices[0].message.content).toContain('Estimate Mode');
   });
 
@@ -85,7 +85,7 @@ describe('estimate-only provider adapters', () => {
     await expect(
       new DeepSeekAdapter().chat({
         ...request,
-        model: 'deepseek-v4-flash',
+        model: 'deepseek-flash',
         user_api_keys: { deepseek: 'bad-key' },
       }),
     ).rejects.toThrow();

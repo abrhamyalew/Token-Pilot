@@ -64,7 +64,9 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
     placeholder: 'sk-...',
     docUrl: 'https://platform.openai.com/api-keys',
     models: [
-      { id: 'gpt-5.5-pro', name: 'GPT-5.5 Pro', costDesc: 'Frontier reasoning benchmark' },
+      { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra', costDesc: '$1 / $5 per 1M tokens' },
+      { id: 'gpt-5.5', name: 'GPT-5.5', costDesc: '$5 / $30 per 1M tokens' },
+      { id: 'gpt-5.5-pro', name: 'GPT-5.5 Pro', costDesc: '$30 / $180 per 1M frontier' },
       { id: 'gpt-4o', name: 'GPT-4o Omnimodel', costDesc: 'Flagship general intelligence' },
       { id: 'gpt-4o-mini', name: 'GPT-4o Mini', costDesc: 'Cost-efficient frontier model' },
       { id: 'o3-mini', name: 'o3-mini', costDesc: 'Deep reasoning / coding' },
@@ -80,9 +82,9 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
     placeholder: 'sk-ant-...',
     docUrl: 'https://console.anthropic.com/settings/keys',
     models: [
-      { id: 'claude-opus-4-8', name: 'Claude Opus 4.8', costDesc: 'Deep architectural synthesis' },
-      { id: 'claude-3-7-sonnet', name: 'Claude 3.7 Sonnet', costDesc: 'Hybrid fast / deep thinking' },
-      { id: 'claude-3-5-sonnet', name: 'Claude 3.5 Sonnet', costDesc: 'Industry leading coding score' },
+      { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', costDesc: '$8 / $40 per 1M Mythos flagship' },
+      { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', costDesc: '$4 / $20 per 1M agentic reasoning' },
+      { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', costDesc: '$2 / $10 per 1M balanced coding' },
       { id: 'claude-3-5-haiku', name: 'Claude 3.5 Haiku', costDesc: 'Sub-second lightweight execution' },
     ],
   },
@@ -95,7 +97,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
     placeholder: 'sk-...',
     docUrl: 'https://platform.deepseek.com/api_keys',
     models: [
-      { id: 'deepseek-v4-flash', name: 'DeepSeek V4 Flash', costDesc: 'Ultra-low cost high intelligence' },
+      { id: 'deepseek-flash', name: 'DeepSeek V4.1 Flash', costDesc: '$0.15 / $0.60 per 1M off-peak' },
       { id: 'deepseek-chat', name: 'DeepSeek V3 Chat', costDesc: '671B MoE model' },
       { id: 'deepseek-reasoner', name: 'DeepSeek R1 Reasoner', costDesc: 'Open reasoning & math' },
     ],
@@ -105,8 +107,8 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
 export const DEFAULT_TIER_MODELS: Record<Tier, TierModelSelection> = {
   low: { provider: 'groq', model: 'qwen/qwen3.8-27b' },
   medium: { provider: 'google', model: 'gemini-3.6-flash' },
-  high: { provider: 'openai', model: 'gpt-5.5-pro' },
-  high_alt: { provider: 'anthropic', model: 'claude-opus-4-8' },
+  high: { provider: 'openai', model: 'gpt-6.1-terra' },
+  high_alt: { provider: 'anthropic', model: 'claude-fable-5-2' },
 };
 
 const SESSION_STORAGE_KEY = 'token_pilot_session_byok_keys';
@@ -276,6 +278,12 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
           for (const tier of Object.keys(parsed) as Tier[]) {
             if (parsed[tier]?.model === 'qwen/qwen3.6-27b') {
               parsed[tier] = { ...parsed[tier], model: 'qwen/qwen3.8-27b' };
+            } else if (parsed[tier]?.model === 'claude-opus-4-8') {
+              parsed[tier] = { ...parsed[tier], model: 'claude-fable-5-2' };
+            } else if ((parsed[tier]?.model === 'gpt-5.5-pro' || parsed[tier]?.model === 'gpt-5.5') && tier === 'high') {
+              parsed[tier] = { ...parsed[tier], model: 'gpt-6.1-terra' };
+            } else if (parsed[tier]?.model === 'deepseek-v4-flash') {
+              parsed[tier] = { ...parsed[tier], model: 'deepseek-flash' };
             }
           }
           return parsed;

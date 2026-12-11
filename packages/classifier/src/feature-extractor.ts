@@ -13,12 +13,13 @@ import { PromptFeatures } from './types';
 
 // Strong reasoning signals — multi-word phrases that reliably indicate complex reasoning
 const STRONG_REASONING_KEYWORDS = [
-  'explain why', 'step-by-step', 'step by step',
+  'explain why', 'explain how', 'step-by-step', 'step by step',
   'compare and contrast', 'think through', 'reason about',
   'what are the implications', 'comprehensive analysis',
   'design pattern', 'trade-off', 'tradeoff', 'pros and cons',
   'deep dive', 'in-depth', 'critically analyze',
-  'formally prove', 'derive from', 'systematically',
+  'formally prove', 'prove mathematically', 'derive from',
+  'derive the', 'end-to-end', 'systematically',
 ];
 
 // Weak reasoning signals — ambiguous single words that CAN indicate reasoning
@@ -26,6 +27,8 @@ const STRONG_REASONING_KEYWORDS = [
 const WEAK_REASONING_KEYWORDS = [
   'prove', 'analyze', 'evaluate', 'derive', 'critically',
   'debate', 'argue', 'refactor', 'optimize', 'architect',
+  'compare', 'comparing', 'design', 'implement', 'detail',
+  'migration', 'migrating', 'reconciliation', 'mitigation',
 ];
 
 const SIMPLE_KEYWORDS = [
@@ -34,6 +37,7 @@ const SIMPLE_KEYWORDS = [
   'hello', 'hi', 'thanks', 'thank you', 'help me write',
   'rewrite', 'fix grammar', 'fix spelling', 'correct',
   'tldr', 'tl;dr', 'brief', 'short answer',
+  'stand for', 'in simple terms', 'quick definition', 'synonyms for',
 ];
 
 const CONSTRAINT_KEYWORDS = [
@@ -60,12 +64,17 @@ const DOMAIN_TERMS = [
   'python', 'javascript', 'typescript', 'react', 'node.js', 'golang',
   'rust', 'java', 'component', 'function', 'class', 'schema',
   'frontend', 'backend', 'middleware', 'pipeline', 'deployment',
-  'ci/cd', 'monorepo', 'graphql', 'rest api',
-  // CS — formal verification & concurrency theory
+  'ci/cd', 'monorepo', 'graphql', 'rest api', 'nestjs',
+  'dependency injection', 'garbage collection', 'unit tests', 'asynchronous',
+  'websockets', 'server-sent events', 'long polling', 'rate limiter', 'redis',
+  // CS — formal verification, compilers & concurrency theory
   'linearizable', 'lock-free', 'wait-free', 'invariant',
   'formal proof', 'formal verification', 'correctness proof',
   'abstract interpretation', 'type system', 'typing judgment',
   'soundness', 'completeness', 'decidability', 'undecidable',
+  'turing machine', 'halting problem', 'cantor',
+  'compiler', 'llvm', 'ssa', 'alias analysis', 'dominance frontier',
+  'allocator', 'numa', 'cache alignment',
   // CS — formal methods & theorem provers
   'coq', 'lean', 'isabelle', 'tla+', 'temporal logic',
   'operational semantics', 'denotational semantics', 'bisimulation',
@@ -73,11 +82,18 @@ const DOMAIN_TERMS = [
   // Distributed systems & consensus
   'byzantine', 'consensus', 'finality', 'liveness', 'safety',
   'proof of stake', 'proof of work', 'replication', 'quorum',
-  'crdt', 'conflict-free', 'saga', 'event sourcing', 'idempotent',
+  'crdt', 'crdts', 'webrtc', 'tombstones',
+  'conflict-free', 'saga', 'event sourcing', 'idempotent',
   'exactly-once', 'at-least-once', 'partition tolerance',
+  'clock skew', 'cqrs', 'sharded', 'event-driven',
+  'erasure coding', 'reed-solomon', 'cockroachdb', 'tikv',
+  // AI infrastructure & vector search
+  'vllm', 'kv cache', 'speculative decoding', 'tensor parallelism',
+  'cuda', 'vector database', 'hnsw', 'simd', 'inference',
   // Security & cryptography
   'reentrancy', 'smart contract', 'solidity', 'vulnerability',
   'zero-knowledge', 'zkp', 'zk-snark', 'zk-stark', 'plonk', 'groth16',
+  'r1cs', 'qap', 'elliptic curve', 'rsa',
   'lattice', 'post-quantum', 'ring-lwe', 'homomorphic',
   'pkce', 'openid connect', 'mtls', 'zero-trust',
   'front-running', 'overflow', 'underflow',
@@ -113,9 +129,11 @@ const DOMAIN_TERMS = [
   'mitosis', 'phenotype', 'crispr', 'genomics', 'pathology',
   'pharmacokinetics', 'contraindication', 'immunology', 'metabolism',
   'epidemiology', 'biomarker', 'protein folding',
-  // Physics & Math
-  'thermodynamics', 'quantum', 'entropy', 'eigenstate', 'hamiltonian',
+  // Physics, Control & Math
+  'thermodynamics', 'quantum', 'quantum fourier', 'modular exponentiation',
+  'entropy', 'eigenstate', 'hamiltonian',
   'topology', 'differential equation', 'fourier', 'laplacian',
+  'kalman filter', 'jacobian', 'covariance',
   'sobolev', 'navier-stokes', 'error correction', 'surface code',
   'depolarizing', 'fault-tolerant', 'threshold theorem',
   // Philosophy & cognitive science
@@ -180,11 +198,11 @@ export function extractFeatures(
 
   // Formal / academic language score
   const FORMAL_SIGNALS = [
-    'formally prove', 'formally verify', 'formal proof', 'formal specification',
+    'formally prove', 'prove mathematically', 'formally verify', 'formal proof', 'formal specification',
     'formal verification', 'formal mathematical', 'machine-checked proof',
     'derive the', 'derive a', 'derivation of', 'mathematically derive',
     'proof of', 'prove the', 'prove that', 'prove correctness',
-    'theorem', 'axiom', 'lemma', 'corollary',
+    'theorem', 'axiom', 'lemma', 'corollary', 'undecidable',
     'rigorous', 'rigorously', 'mathematically rigorous',
     'asymptotic properties', 'complexity bounds', 'complexity proof',
     'necessary and sufficient', 'without loss of generality',
@@ -193,7 +211,7 @@ export function extractFeatures(
     'game-theoretic', 'game theoretic', 'incentive-compatible',
     'correctness and liveness', 'safety and liveness',
     'error correction threshold', 'threshold theorem',
-    'causal inference', 'treatment effect',
+    'causal inference', 'treatment effect', 'state covariance',
   ];
   let formalLanguageScore = 0;
   for (const signal of FORMAL_SIGNALS) {

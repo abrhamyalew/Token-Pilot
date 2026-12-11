@@ -13,9 +13,9 @@ import { Tier, ModelConfig, TierConfig } from '../types';
 const models: Record<string, ModelConfig> = {
   'qwen/qwen3.8-27b': {
     provider: 'groq',
-    inputCostPer1kTokens: 0.0,        // Free tier
-    outputCostPer1kTokens: 0.0,       // Free tier
-    maxTokens: 32_768,
+    inputCostPer1kTokens: 0.0,        // Free tier (paid: $0.80/1M = $0.0008/1K)
+    outputCostPer1kTokens: 0.0,       // Free tier (paid: $4.00/1M = $0.004/1K)
+    maxTokens: 16_384,                // 16K max output, 131K context window
   },
   'llama-3.3-70b-versatile': {
     provider: 'groq',
@@ -23,25 +23,49 @@ const models: Record<string, ModelConfig> = {
     outputCostPer1kTokens: 0.0,       // Free tier (paid: $0.79/1M = $0.00079/1K)
     maxTokens: 32_768,                // 32K max output, 128K context window
   },
+  'deepseek-flash': {
+    provider: 'deepseek',
+    inputCostPer1kTokens: 0.000_15,   // DeepSeek-V4.1-Flash: $0.15/1M off-peak ($0.30/1M peak)
+    outputCostPer1kTokens: 0.000_60,  // DeepSeek-V4.1-Flash: $0.60/1M off-peak ($1.20/1M peak)
+    maxTokens: 384_000,               // 384K max output, 1M context window
+  },
   'deepseek-v4-flash': {
     provider: 'deepseek',
-    inputCostPer1kTokens: 0.000_14,   // $0.14/1M tokens
-    outputCostPer1kTokens: 0.000_28,  // $0.28/1M tokens
-    maxTokens: 384_000,               // 384K max output, 1M context window
+    inputCostPer1kTokens: 0.000_15,   // Alias for DeepSeek-V4.1-Flash off-peak
+    outputCostPer1kTokens: 0.000_60,
+    maxTokens: 384_000,
+  },
+  'gpt-6.1-terra': {
+    provider: 'openai',
+    inputCostPer1kTokens: 0.001,      // $1.00/1M tokens
+    outputCostPer1kTokens: 0.005,     // $5.00/1M tokens
+    maxTokens: 128_000,               // 128K max output, 1.05M context window
+  },
+  'gpt-5.5': {
+    provider: 'openai',
+    inputCostPer1kTokens: 0.005,      // $5.00/1M tokens
+    outputCostPer1kTokens: 0.030,     // $30.00/1M tokens
+    maxTokens: 128_000,               // 128K max output, 1.05M context window
   },
   'gpt-5.5-pro': {
     provider: 'openai',
-    inputCostPer1kTokens: 0.015,      // $15.00/1M tokens
-    outputCostPer1kTokens: 0.060,     // $60.00/1M tokens
+    inputCostPer1kTokens: 0.030,      // $30.00/1M tokens
+    outputCostPer1kTokens: 0.180,     // $180.00/1M tokens
     maxTokens: 128_000,               // 128K max output, 1.05M context window
   },
-  'claude-opus-4-8': {
+  'claude-fable-5-2': {
     provider: 'anthropic',
-    inputCostPer1kTokens: 0.015,      // $15.00/1M tokens
-    outputCostPer1kTokens: 0.075,     // $75.00/1M tokens
+    inputCostPer1kTokens: 0.008,      // $8.00/1M tokens
+    outputCostPer1kTokens: 0.040,     // $40.00/1M tokens
     maxTokens: 128_000,               // 128K max output, 1M context window
   },
-  'claude-sonnet-5': {
+  'claude-opus-5-5': {
+    provider: 'anthropic',
+    inputCostPer1kTokens: 0.004,      // $4.00/1M tokens
+    outputCostPer1kTokens: 0.020,     // $20.00/1M tokens
+    maxTokens: 128_000,               // 128K max output, 1M context window
+  },
+  'claude-sonnet-5-5': {
     provider: 'anthropic',
     inputCostPer1kTokens: 0.002,      // $2.00/1M tokens
     outputCostPer1kTokens: 0.010,     // $10.00/1M tokens
@@ -78,9 +102,9 @@ const models: Record<string, ModelConfig> = {
 
 const tiers: Record<Tier, TierConfig> = {
   low:      { model: 'qwen/qwen3.8-27b',      provider: 'groq' },
-  medium:   { model: 'gemini-3.6-flash',              provider: 'google' },
-  high:     { model: 'gpt-5.5-pro',                   provider: 'openai' },
-  high_alt: { model: 'claude-opus-4-8',               provider: 'anthropic' },
+  medium:   { model: 'gemini-3.6-flash',      provider: 'google' },
+  high:     { model: 'gpt-6.1-terra',         provider: 'openai' },
+  high_alt: { model: 'claude-fable-5-2',      provider: 'anthropic' },
 };
 
 // --- Lookup Functions -------------------------------------------------------
@@ -116,8 +140,8 @@ export function calculateCost(
   );
 }
 
-// Frontier baseline: what would it cost to send everything to a single capable model?
-const FRONTIER_MODEL = 'claude-opus-4-8';
+// Frontier baseline: what would it cost to send everything to a single flagship model?
+const FRONTIER_MODEL = 'claude-fable-5-2';
 
 export function calculateFrontierCost(
   inputTokens: number,

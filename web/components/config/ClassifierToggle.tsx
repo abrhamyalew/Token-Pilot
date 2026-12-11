@@ -21,17 +21,19 @@ const CLASSIFIER_PRESETS: Record<ProviderId, { id: string; name: string }[]> = {
     { id: 'gpt-4o-mini', name: 'GPT-4o Mini (Cost Efficient)' },
     { id: 'gpt-4o', name: 'GPT-4o Omnimodel' },
     { id: 'o3-mini', name: 'o3-mini (Reasoning)' },
+    { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra' },
+    { id: 'gpt-5.5', name: 'GPT-5.5' },
     { id: 'gpt-5.5-pro', name: 'GPT-5.5 Pro' },
   ],
   anthropic: [
     { id: 'claude-3-5-haiku', name: 'Claude 3.5 Haiku (Lightweight / Fast)' },
-    { id: 'claude-3-5-sonnet', name: 'Claude 3.5 Sonnet' },
-    { id: 'claude-3-7-sonnet', name: 'Claude 3.7 Sonnet' },
-    { id: 'claude-opus-4-8', name: 'Claude Opus 4.8' },
+    { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5' },
+    { id: 'claude-opus-5-5', name: 'Claude Opus 5.5' },
+    { id: 'claude-fable-5-2', name: 'Claude Fable 5.2' },
   ],
   deepseek: [
     { id: 'deepseek-chat', name: 'DeepSeek V3 Chat (671B MoE)' },
-    { id: 'deepseek-v4-flash', name: 'DeepSeek V4 Flash' },
+    { id: 'deepseek-flash', name: 'DeepSeek V4.1 Flash' },
     { id: 'deepseek-reasoner', name: 'DeepSeek R1 Reasoner' },
   ],
 };

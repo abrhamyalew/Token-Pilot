@@ -2,7 +2,7 @@
 
 This directory contains the automated evaluation framework comparing:
 1. **Heuristic Rules Classifier** (12-signal feature vector scoring)
-2. **LLM Classifier** (Gemini 3.6 Flash structured JSON schema)
+2. **LLM Classifier** (Groq `qwen/qwen3.8-27b` structured JSON schema)
 
 ---
 
