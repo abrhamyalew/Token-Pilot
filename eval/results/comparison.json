@@ -1,16 +1,20 @@
 {
-  "timestamp": "2026-08-21T12:57:02.154Z",
+  "timestamp": "2026-12-11T18:57:16.781Z",
   "totalPrompts": 60,
+  "llmModel": "qwen/qwen3.8-27b",
+  "llmProvider": "groq",
+  "liveMode": true,
   "summary": {
     "rules": {
-      "accuracyPercent": 63.3,
-      "avgLatencyMs": 1.2,
-      "correctCount": 38
+      "accuracyPercent": 91.7,
+      "avgLatencyMs": 1.931,
+      "correctCount": 55
     },
     "llm": {
-      "accuracyPercent": 63.3,
-      "avgLatencyMs": 45.7,
-      "correctCount": 38
+      "accuracyPercent": 90,
+      "avgLatencyMs": 2006.1,
+      "correctCount": 54,
+      "fallbackCount": 0
     }
   },
   "results": [
@@ -22,14 +26,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 14,
+        "latencyMs": 14.343,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 52,
+        "confidence": 1,
+        "reasoning": "The prompt asks for a single, well-known factual answer.",
+        "latencyMs": 434.1,
+        "promptTokens": 86,
+        "completionTokens": 46,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -41,14 +48,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 13.497,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The request is a simple, direct translation of a short, common phrase with no complex constraints or context.",
+        "latencyMs": 276.84,
+        "promptTokens": 91,
+        "completionTokens": 42,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -60,14 +70,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 1.625,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The request is a simple, direct list generation task with clear constraints and no complex reasoning or multi-step logic required.",
+        "latencyMs": 364.75,
+        "promptTokens": 92,
+        "completionTokens": 44,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -79,14 +92,17 @@
         "tier": "low",
         "score": 0.03119999999999999,
         "confidence": 0.2836363636363636,
-        "latencyMs": 1,
+        "latencyMs": 1.265,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0.2836363636363636,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The task requires summarizing a single, simple paragraph into one sentence, which is a basic language processing operation.",
+        "latencyMs": 292.8,
+        "promptTokens": 129,
+        "completionTokens": 43,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -98,14 +114,17 @@
         "tier": "low",
         "score": 0.0372,
         "confidence": 0.33818181818181814,
-        "latencyMs": 1,
+        "latencyMs": 1.361,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0.33818181818181814,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 1,
+        "reasoning": "This is a simple unit conversion requiring a single multiplication by a constant factor.",
+        "latencyMs": 288.84,
+        "promptTokens": 92,
+        "completionTokens": 36,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -114,18 +133,21 @@
       "category": "general-knowledge",
       "expectedTier": "low",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.16826666666666668,
-        "confidence": 0.2884848484848485,
-        "latencyMs": 1,
-        "match": false
+        "tier": "low",
+        "score": 0.07326666666666666,
+        "confidence": 0.06121212121212128,
+        "latencyMs": 1.209,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.2884848484848485,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "low",
+        "confidence": 1,
+        "reasoning": "The prompt asks for a simple definition of a common acronym, requiring no complex reasoning or multi-step analysis.",
+        "latencyMs": 272.74,
+        "promptTokens": 88,
+        "completionTokens": 47,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -136,14 +158,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 3.635,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The request is for a short, standard piece of writing with clear constraints and no complex reasoning or multi-step logic required.",
+        "latencyMs": 283.92,
+        "promptTokens": 98,
+        "completionTokens": 45,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -155,14 +180,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 1.564,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The task involves simple sorting and formatting of a short list of names.",
+        "latencyMs": 276.77,
+        "promptTokens": 102,
+        "completionTokens": 35,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -174,14 +202,17 @@
         "tier": "low",
         "score": 0.016399999999999998,
         "confidence": 0.14909090909090908,
-        "latencyMs": 1,
+        "latencyMs": 0.924,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0.14909090909090908,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The prompt asks for a standard scientific fact with a direct, unambiguous answer.",
+        "latencyMs": 267.84,
+        "promptTokens": 94,
+        "completionTokens": 42,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -193,14 +224,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 0.917,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The task involves correcting basic homophone errors in a short sentence, which is a simple linguistic correction.",
+        "latencyMs": 271.38,
+        "promptTokens": 94,
+        "completionTokens": 41,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -212,14 +246,17 @@
         "tier": "low",
         "score": 0.024933333333333335,
         "confidence": 0.22666666666666668,
-        "latencyMs": 1,
+        "latencyMs": 1.146,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0.22666666666666668,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The prompt asks for a simple factual recall of basic color theory concepts.",
+        "latencyMs": 533.59,
+        "promptTokens": 88,
+        "completionTokens": 35,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -231,14 +268,17 @@
         "tier": "low",
         "score": 0.029644444444444442,
         "confidence": 0.26949494949494945,
-        "latencyMs": 1,
+        "latencyMs": 1.067,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0.26949494949494945,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The task involves a simple pattern matching extraction of a specific email address from a short sentence.",
+        "latencyMs": 268.66,
+        "promptTokens": 97,
+        "completionTokens": 39,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -248,17 +288,20 @@
       "expectedTier": "low",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.16826666666666668,
-        "confidence": 0.2884848484848485,
-        "latencyMs": 1,
+        "score": 0.12326666666666666,
+        "confidence": 0.3933333333333333,
+        "latencyMs": 1.248,
         "match": false
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.2884848484848485,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
-        "match": false
+        "tier": "low",
+        "confidence": 1,
+        "reasoning": "The prompt asks for a basic factual definition regarding a common programming language.",
+        "latencyMs": 273.59,
+        "promptTokens": 88,
+        "completionTokens": 40,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -269,14 +312,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 1.348,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The request involves simple, direct translation of a common phrase into three specific languages.",
+        "latencyMs": 276.78,
+        "promptTokens": 94,
+        "completionTokens": 37,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -286,16 +332,19 @@
       "expectedTier": "low",
       "rulesResult": {
         "tier": "low",
-        "score": 0.02266666666666667,
-        "confidence": 0.20606060606060608,
-        "latencyMs": 1,
+        "score": 0,
+        "confidence": 0,
+        "latencyMs": 4.063,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0.20606060606060608,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 1,
+        "reasoning": "The request asks for a simple list of three synonyms for a common word, requiring no complex reasoning or multi-step processing.",
+        "latencyMs": 506.93,
+        "promptTokens": 90,
+        "completionTokens": 45,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -307,14 +356,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 1.594,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 1,
+        "reasoning": "The prompt asks for a simple arithmetic calculation involving a single percentage.",
+        "latencyMs": 261.03,
+        "promptTokens": 91,
+        "completionTokens": 34,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -326,14 +378,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 3.619,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 1,
+        "reasoning": "The request asks for a simple, static list of common vocabulary items in a specific language.",
+        "latencyMs": 356.14,
+        "promptTokens": 88,
+        "completionTokens": 52,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -345,14 +400,17 @@
         "tier": "low",
         "score": 0.02946666666666667,
         "confidence": 0.2678787878787879,
-        "latencyMs": 1,
+        "latencyMs": 0.885,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0.2678787878787879,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 1,
+        "reasoning": "The request asks for a simple, standard regular expression pattern with no complex logic or multi-step reasoning required.",
+        "latencyMs": 336.77,
+        "promptTokens": 92,
+        "completionTokens": 42,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -364,14 +422,17 @@
         "tier": "low",
         "score": 0,
         "confidence": 0,
-        "latencyMs": 1,
+        "latencyMs": 0.984,
         "match": true
       },
       "llmResult": {
         "tier": "low",
-        "confidence": 0,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The question asks for a specific, well-known factual piece of information that requires no complex reasoning or multi-step analysis.",
+        "latencyMs": 310.64,
+        "promptTokens": 88,
+        "completionTokens": 44,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -380,18 +441,21 @@
       "category": "definition",
       "expectedTier": "low",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.14946666666666666,
-        "confidence": 0.4593939393939395,
-        "latencyMs": 1,
-        "match": false
+        "tier": "low",
+        "score": 0,
+        "confidence": 0,
+        "latencyMs": 1.714,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.4593939393939395,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "low",
+        "confidence": 1,
+        "reasoning": "The request asks for a simple, brief definition of a common technical concept, requiring no complex reasoning or multi-step analysis.",
+        "latencyMs": 276.1,
+        "promptTokens": 90,
+        "completionTokens": 45,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -402,14 +466,17 @@
         "tier": "medium",
         "score": 0.19306666666666666,
         "confidence": 0.06303030303030316,
-        "latencyMs": 1,
+        "latencyMs": 0.963,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.06303030303030316,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 0.95,
+        "reasoning": "The request requires a structured comparison of two technical concepts including specific attributes (pros, cons, use cases), which is more than a simple definition but does not require complex reasoning or multi-step problem solving.",
+        "latencyMs": 317.45,
+        "promptTokens": 97,
+        "completionTokens": 62,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -421,15 +488,18 @@
         "tier": "medium",
         "score": 0.16533333333333333,
         "confidence": 0.31515151515151524,
-        "latencyMs": 1,
+        "latencyMs": 2.558,
         "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.31515151515151524,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": true
+        "tier": "high",
+        "confidence": 0.95,
+        "reasoning": "The request requires implementing a complex utility function with specific state management, asynchronous handling, and multiple control methods (cancel/flush) in a strongly typed language.",
+        "latencyMs": 299.52,
+        "promptTokens": 95,
+        "completionTokens": 53,
+        "fallbackUsed": false,
+        "match": false
       }
     },
     {
@@ -437,17 +507,20 @@
       "category": "system-design",
       "expectedTier": "medium",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.19306666666666666,
-        "confidence": 0.06303030303030316,
-        "latencyMs": 1,
-        "match": true
+        "tier": "high",
+        "score": 0.25306666666666666,
+        "confidence": 0.48242424242424226,
+        "latencyMs": 3.469,
+        "match": false
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.06303030303030316,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.95,
+        "reasoning": "The request requires a structured comparison across four specific technical dimensions, necessitating a detailed and organized response but not complex multi-step reasoning or external data retrieval.",
+        "latencyMs": 541.33,
+        "promptTokens": 98,
+        "completionTokens": 52,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -457,17 +530,20 @@
       "expectedTier": "medium",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.16533333333333333,
-        "confidence": 0.31515151515151524,
-        "latencyMs": 1,
+        "score": 0.17533333333333334,
+        "confidence": 0.22424242424242427,
+        "latencyMs": 0.903,
         "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.31515151515151524,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
-        "match": true
+        "tier": "high",
+        "confidence": 0.95,
+        "reasoning": "The prompt requires a detailed technical explanation of complex React internal mechanisms, including the Fiber architecture, reconciliation algorithm, and rendering triggers.",
+        "latencyMs": 607.02,
+        "promptTokens": 101,
+        "completionTokens": 47,
+        "fallbackUsed": false,
+        "match": false
       }
     },
     {
@@ -478,15 +554,18 @@
         "tier": "low",
         "score": 0.04013333333333334,
         "confidence": 0.36242424242424237,
-        "latencyMs": 1,
+        "latencyMs": 4.66,
         "match": false
       },
       "llmResult": {
-        "tier": "low",
-        "confidence": 0.36242424242424237,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
-        "match": false
+        "tier": "medium",
+        "confidence": 0.95,
+        "reasoning": "The task requires a tailored marketing email with specific audience targeting and key value propositions, which involves moderate creative and strategic effort.",
+        "latencyMs": 553.95,
+        "promptTokens": 102,
+        "completionTokens": 51,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -495,16 +574,19 @@
       "expectedTier": "medium",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.16306666666666667,
-        "confidence": 0.33575757575757587,
-        "latencyMs": 1,
+        "score": 0.11592380952380951,
+        "confidence": 0.32658008658008647,
+        "latencyMs": 1.963,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.33575757575757587,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.95,
+        "reasoning": "Implementing a BST with delete logic requires handling multiple edge cases (leaf, one child, two children), making it more complex than a simple script but still a standard algorithmic task.",
+        "latencyMs": 2070.49,
+        "promptTokens": 97,
+        "completionTokens": 59,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -516,14 +598,17 @@
         "tier": "medium",
         "score": 0.14723333333333333,
         "confidence": 0.47969696969696984,
-        "latencyMs": 1,
+        "latencyMs": 0.982,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.47969696969696984,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.95,
+        "reasoning": "The request requires explaining a specific technical concept and generating a functional code example, which involves moderate complexity.",
+        "latencyMs": 4431.92,
+        "promptTokens": 98,
+        "completionTokens": 42,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -533,16 +618,19 @@
       "expectedTier": "medium",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.19533333333333333,
-        "confidence": 0.042424242424242545,
-        "latencyMs": 1,
+        "score": 0.11533333333333333,
+        "confidence": 0.32121212121212117,
+        "latencyMs": 0.875,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.042424242424242545,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.95,
+        "reasoning": "The request requires a comparative analysis of two specific algorithms, focusing on both time and space complexity under specific worst-case conditions, which involves moderate technical reasoning.",
+        "latencyMs": 2037.63,
+        "promptTokens": 97,
+        "completionTokens": 52,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -554,14 +642,17 @@
         "tier": "high",
         "score": 0.21439999999999998,
         "confidence": 0.13090909090909061,
-        "latencyMs": 1,
+        "latencyMs": 0.794,
         "match": false
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.13090909090909061,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.95,
+        "reasoning": "The request requires implementing a specific algorithm (token bucket) with state management and integration into a framework, which involves complex logic and data structure handling.",
+        "latencyMs": 3806.44,
+        "promptTokens": 101,
+        "completionTokens": 51,
+        "fallbackUsed": false,
         "match": false
       }
     },
@@ -573,15 +664,18 @@
         "tier": "high",
         "score": 0.20723333333333332,
         "confidence": 0.06575757575757558,
-        "latencyMs": 1,
+        "latencyMs": 1.515,
         "match": false
       },
       "llmResult": {
-        "tier": "high",
-        "confidence": 0.06575757575757558,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "medium",
+        "confidence": 0.95,
+        "reasoning": "The prompt requires a detailed, step-by-step technical explanation of a specific security protocol involving multiple components and interactions.",
+        "latencyMs": 3117.2,
+        "promptTokens": 99,
+        "completionTokens": 49,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -590,16 +684,19 @@
       "expectedTier": "medium",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.17213333333333333,
-        "confidence": 0.25333333333333347,
-        "latencyMs": 1,
+        "score": 0.08742745098039216,
+        "confidence": 0.06752228163992871,
+        "latencyMs": 0.994,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.25333333333333347,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 0.95,
+        "reasoning": "The task requires using SQL window functions with specific partitioning and frame definitions, which is a standard intermediate database concept.",
+        "latencyMs": 2487.57,
+        "promptTokens": 100,
+        "completionTokens": 45,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -608,17 +705,20 @@
       "category": "runtime-internals",
       "expectedTier": "medium",
       "rulesResult": {
-        "tier": "low",
-        "score": 0.02946666666666667,
-        "confidence": 0.2678787878787879,
-        "latencyMs": 1,
-        "match": false
+        "tier": "medium",
+        "score": 0.14946666666666666,
+        "confidence": 0.4593939393939395,
+        "latencyMs": 0.834,
+        "match": true
       },
       "llmResult": {
-        "tier": "low",
-        "confidence": 0.2678787878787879,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "tier": "high",
+        "confidence": 0.95,
+        "reasoning": "The prompt requires a detailed technical explanation of specific internal mechanisms (scavenger vs. mark-sweep-compact) within a complex software engine (V8), demanding deep domain knowledge.",
+        "latencyMs": 3125.16,
+        "promptTokens": 100,
+        "completionTokens": 59,
+        "fallbackUsed": false,
         "match": false
       }
     },
@@ -630,14 +730,17 @@
         "tier": "medium",
         "score": 0.17775238095238094,
         "confidence": 0.20225108225108246,
-        "latencyMs": 1,
+        "latencyMs": 0.897,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.20225108225108246,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.95,
+        "reasoning": "The task requires combining multiple specific data manipulation steps (deduplication, conditional imputation, and date parsing) within a single script, which is more complex than a simple query but less than a full system design.",
+        "latencyMs": 6580.68,
+        "promptTokens": 105,
+        "completionTokens": 65,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -646,18 +749,21 @@
       "category": "frameworks",
       "expectedTier": "medium",
       "rulesResult": {
-        "tier": "low",
-        "score": 0.047599999999999996,
-        "confidence": 0.2945454545454546,
-        "latencyMs": 1,
-        "match": false
+        "tier": "medium",
+        "score": 0.1676,
+        "confidence": 0.29454545454545467,
+        "latencyMs": 1.939,
+        "match": true
       },
       "llmResult": {
-        "tier": "low",
-        "confidence": 0.2945454545454546,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
-        "match": false
+        "tier": "medium",
+        "confidence": 0.95,
+        "reasoning": "The prompt requires explaining a specific architectural pattern and its implementation details within a particular framework, involving multiple concepts like tokens and decorators.",
+        "latencyMs": 3358.6,
+        "promptTokens": 100,
+        "completionTokens": 47,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -666,16 +772,19 @@
       "expectedTier": "medium",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.1744,
-        "confidence": 0.23272727272727284,
-        "latencyMs": 1,
+        "score": 0.11773333333333333,
+        "confidence": 0.34303030303030296,
+        "latencyMs": 0.676,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.23272727272727284,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.95,
+        "reasoning": "The task requires implementing a specific data structure with strict performance constraints (O(1) operations) and multiple methods, which involves moderate algorithmic design and coding effort.",
+        "latencyMs": 3940.93,
+        "promptTokens": 105,
+        "completionTokens": 55,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -684,18 +793,21 @@
       "category": "web-architecture",
       "expectedTier": "medium",
       "rulesResult": {
-        "tier": "low",
-        "score": 0.03626666666666667,
-        "confidence": 0.3296969696969697,
-        "latencyMs": 1,
-        "match": false
+        "tier": "medium",
+        "score": 0.18626666666666666,
+        "confidence": 0.12484848484848497,
+        "latencyMs": 1.05,
+        "match": true
       },
       "llmResult": {
-        "tier": "low",
-        "confidence": 0.3296969696969697,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "medium",
+        "confidence": 0.95,
+        "reasoning": "The task requires a technical comparison of three specific communication protocols, which involves synthesizing multiple technical concepts but is a standard, well-defined request.",
+        "latencyMs": 3096.12,
+        "promptTokens": 101,
+        "completionTokens": 55,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -704,17 +816,20 @@
       "expectedTier": "medium",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.17436666666666667,
-        "confidence": 0.23303030303030312,
-        "latencyMs": 1,
+        "score": 0.16052051282051283,
+        "confidence": 0.3589044289044289,
+        "latencyMs": 1.609,
         "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.23303030303030312,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": true
+        "tier": "high",
+        "confidence": 0.95,
+        "reasoning": "The prompt requires a detailed technical explanation of a complex cryptographic protocol involving multiple steps and key exchange mechanisms.",
+        "latencyMs": 713.06,
+        "promptTokens": 97,
+        "completionTokens": 42,
+        "fallbackUsed": false,
+        "match": false
       }
     },
     {
@@ -723,16 +838,19 @@
       "expectedTier": "medium",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.15626666666666666,
-        "confidence": 0.3975757575757577,
-        "latencyMs": 1,
+        "score": 0.18626666666666666,
+        "confidence": 0.12484848484848497,
+        "latencyMs": 1.726,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.3975757575757577,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 0.95,
+        "reasoning": "The task requires implementing a specific algorithm with multiple parameters (exponential backoff, jitter) and type safety, which is a standard but non-trivial coding challenge.",
+        "latencyMs": 5959.36,
+        "promptTokens": 93,
+        "completionTokens": 55,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -742,16 +860,19 @@
       "expectedTier": "medium",
       "rulesResult": {
         "tier": "medium",
-        "score": 0.19306666666666666,
-        "confidence": 0.06303030303030316,
-        "latencyMs": 1,
+        "score": 0.11592380952380951,
+        "confidence": 0.32658008658008647,
+        "latencyMs": 1.204,
         "match": true
       },
       "llmResult": {
         "tier": "medium",
-        "confidence": 0.06303030303030316,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.95,
+        "reasoning": "The request requires explaining two distinct database concepts with specific examples, which involves moderate technical depth and structured comparison.",
+        "latencyMs": 2503.99,
+        "promptTokens": 96,
+        "completionTokens": 43,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -760,17 +881,20 @@
       "category": "testing",
       "expectedTier": "medium",
       "rulesResult": {
-        "tier": "low",
-        "score": 0.05213333333333334,
-        "confidence": 0.2533333333333333,
-        "latencyMs": 1,
-        "match": false
+        "tier": "medium",
+        "score": 0.17213333333333333,
+        "confidence": 0.25333333333333347,
+        "latencyMs": 0.97,
+        "match": true
       },
       "llmResult": {
-        "tier": "low",
-        "confidence": 0.2533333333333333,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "tier": "high",
+        "confidence": 0.95,
+        "reasoning": "The request requires writing complex unit tests involving asynchronous logic, mocking dependencies, and specific error handling assertions, which demands detailed code generation and architectural understanding.",
+        "latencyMs": 1545.17,
+        "promptTokens": 98,
+        "completionTokens": 64,
+        "fallbackUsed": false,
         "match": false
       }
     },
@@ -779,18 +903,21 @@
       "category": "distributed-systems",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.11876666666666666,
-        "confidence": 0.35242424242424236,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.32876666666666665,
+        "confidence": 0.8293939393939394,
+        "latencyMs": 1.208,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.35242424242424236,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "high",
+        "confidence": 1,
+        "reasoning": "The request requires a complex system design involving distributed algorithms, specific infrastructure synchronization, and failure handling at a massive scale.",
+        "latencyMs": 1462.17,
+        "promptTokens": 129,
+        "completionTokens": 44,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -798,18 +925,21 @@
       "category": "theoretical-cs",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.1976,
-        "confidence": 0.021818181818181938,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.5721600000000001,
+        "confidence": 1,
+        "latencyMs": 1.146,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.021818181818181938,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "high",
+        "confidence": 1,
+        "reasoning": "The request requires a rigorous mathematical proof involving complex theoretical computer science concepts like Turing machines, reductions, and diagonalization.",
+        "latencyMs": 3771.68,
+        "promptTokens": 103,
+        "completionTokens": 49,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -820,14 +950,17 @@
         "tier": "high",
         "score": 0.31013333333333337,
         "confidence": 0.9987878787878783,
-        "latencyMs": 1,
+        "latencyMs": 2.531,
         "match": true
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.9987878787878783,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The request requires a complex architectural refactor involving distributed systems concepts like Raft consensus, event sourcing, and the Outbox Pattern, which is significantly beyond simple code modification.",
+        "latencyMs": 2684.64,
+        "promptTokens": 192,
+        "completionTokens": 54,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -839,14 +972,17 @@
         "tier": "high",
         "score": 0.41632,
         "confidence": 0.0334545454545451,
-        "latencyMs": 1,
+        "latencyMs": 2.483,
         "match": true
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.0334545454545451,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.98,
+        "reasoning": "The request requires deep expertise in systems programming, formal verification, and concurrent memory models to provide code-level analysis and proof sketches.",
+        "latencyMs": 2454.4,
+        "promptTokens": 126,
+        "completionTokens": 47,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -855,18 +991,21 @@
       "category": "ai-infrastructure",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.0945,
-        "confidence": 0.1318181818181818,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.3345,
+        "confidence": 0.777272727272727,
+        "latencyMs": 0.9,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.1318181818181818,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
-        "match": false
+        "tier": "high",
+        "confidence": 1,
+        "reasoning": "The request requires a complex system design involving advanced distributed computing, memory management, and low-level CUDA optimizations across multiple GPUs.",
+        "latencyMs": 3723.44,
+        "promptTokens": 130,
+        "completionTokens": 50,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -875,16 +1014,19 @@
       "expectedTier": "high",
       "rulesResult": {
         "tier": "high",
-        "score": 0.2644190476190476,
-        "confidence": 0.5856277056277054,
-        "latencyMs": 1,
+        "score": 0.32441904761904755,
+        "confidence": 0.8689177489177494,
+        "latencyMs": 1.122,
         "match": true
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.5856277056277054,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.98,
+        "reasoning": "The request requires complex mathematical derivations involving matrix calculus for specific, advanced deep learning components (RoPE and FlashAttention).",
+        "latencyMs": 3706.03,
+        "promptTokens": 116,
+        "completionTokens": 46,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -894,16 +1036,19 @@
       "expectedTier": "high",
       "rulesResult": {
         "tier": "high",
-        "score": 0.23303333333333331,
-        "confidence": 0.30030303030303,
-        "latencyMs": 1,
+        "score": 0.26303333333333334,
+        "confidence": 0.573030303030303,
+        "latencyMs": 1.432,
         "match": true
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.30030303030303,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The prompt requires a detailed architectural design for a complex, multi-faceted financial system involving consensus algorithms, cryptographic security, and strict regulatory compliance.",
+        "latencyMs": 2632.21,
+        "promptTokens": 128,
+        "completionTokens": 55,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -915,14 +1060,17 @@
         "tier": "high",
         "score": 0.23919999999999997,
         "confidence": 0.356363636363636,
-        "latencyMs": 1,
+        "latencyMs": 2.012,
         "match": true
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.356363636363636,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The prompt requires a complex formal proof involving advanced type theory concepts like linear types, effect handlers, and meta-theorems (progress and preservation).",
+        "latencyMs": 2455.53,
+        "promptTokens": 108,
+        "completionTokens": 55,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -931,18 +1079,21 @@
       "category": "cryptography",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.17159999999999997,
-        "confidence": 0.2581818181818185,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.2016,
+        "confidence": 0.014545454545454457,
+        "latencyMs": 1.128,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.2581818181818185,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
-        "match": false
+        "tier": "high",
+        "confidence": 0.98,
+        "reasoning": "The request requires detailed technical knowledge of advanced cryptographic protocols, specifically zk-SNARKs, elliptic curve arithmetic, and complex mathematical reductions like QAP.",
+        "latencyMs": 4202.64,
+        "promptTokens": 127,
+        "completionTokens": 53,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -953,14 +1104,17 @@
         "tier": "high",
         "score": 0.38271999999999995,
         "confidence": 0.3389090909090912,
-        "latencyMs": 1,
+        "latencyMs": 1.347,
         "match": true
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.3389090909090912,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 0.98,
+        "reasoning": "The request requires designing a complex distributed system protocol that combines Byzantine fault tolerance with asynchronous network partitioning resilience, which involves deep theoretical constraints and formal verification modeling.",
+        "latencyMs": 2736.34,
+        "promptTokens": 109,
+        "completionTokens": 54,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -969,18 +1123,21 @@
       "category": "database-internals",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "low",
-        "score": 0.053033333333333335,
-        "confidence": 0.24515151515151515,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.23303333333333331,
+        "confidence": 0.30030303030303,
+        "latencyMs": 1.977,
+        "match": true
       },
       "llmResult": {
-        "tier": "low",
-        "confidence": 0.24515151515151515,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "high",
+        "confidence": 0.98,
+        "reasoning": "The request requires designing a complex distributed system with specific performance constraints and a detailed technical comparison of advanced vector indexing algorithms and low-level SIMD optimizations.",
+        "latencyMs": 3479.93,
+        "promptTokens": 135,
+        "completionTokens": 50,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -988,18 +1145,21 @@
       "category": "quantum-computing",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.19156666666666666,
-        "confidence": 0.0766666666666668,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.22156666666666666,
+        "confidence": 0.1960606060606059,
+        "latencyMs": 1.086,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.0766666666666668,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "high",
+        "confidence": 0.95,
+        "reasoning": "The prompt requires a deep technical analysis of a complex quantum algorithm, specifically detailing circuit depth, computational complexity, and specific cryptographic implications for a large key size.",
+        "latencyMs": 2449.27,
+        "promptTokens": 114,
+        "completionTokens": 53,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -1007,18 +1167,21 @@
       "category": "collaborative-systems",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.15555862068965517,
-        "confidence": 0.40401253918495306,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.2228,
+        "confidence": 0.20727272727272716,
+        "latencyMs": 1.108,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.40401253918495306,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "high",
+        "confidence": 1,
+        "reasoning": "The prompt requires designing a complex distributed system involving advanced algorithms (CRDTs), real-time synchronization (WebRTC), and intricate state management (undo/redo, garbage collection).",
+        "latencyMs": 3467.32,
+        "promptTokens": 127,
+        "completionTokens": 61,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -1026,18 +1189,21 @@
       "category": "operating-systems",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.14048888888888889,
-        "confidence": 0.5410101010101012,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.2616,
+        "confidence": 0.5599999999999999,
+        "latencyMs": 0.947,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.5410101010101012,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
-        "match": false
+        "tier": "high",
+        "confidence": 1,
+        "reasoning": "The request requires implementing a complex systems-level data structure (Buddy allocator with SLUB) in a low-level language, involving advanced concepts like NUMA awareness, thread-local storage, and memory fragmentation mitigation.",
+        "latencyMs": 3499.49,
+        "promptTokens": 117,
+        "completionTokens": 62,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -1048,14 +1214,17 @@
         "tier": "high",
         "score": 0.2534,
         "confidence": 0.48545454545454547,
-        "latencyMs": 1,
+        "latencyMs": 1.459,
         "match": true
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.48545454545454547,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
+        "confidence": 1,
+        "reasoning": "The request requires a complex security audit involving multiple advanced smart contract vulnerabilities, specific architectural patterns, and the generation of exploit proofs of concept.",
+        "latencyMs": 4538.08,
+        "promptTokens": 124,
+        "completionTokens": 48,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -1064,18 +1233,21 @@
       "category": "system-design",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.19340000000000002,
-        "confidence": 0.05999999999999995,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.2834,
+        "confidence": 0.758181818181818,
+        "latencyMs": 0.963,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.05999999999999995,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 46,
-        "match": false
+        "tier": "high",
+        "confidence": 1,
+        "reasoning": "The request requires designing a complex, large-scale distributed system architecture involving multiple advanced patterns (Kafka, Saga, CQRS) and specific migration strategies for massive scale.",
+        "latencyMs": 2466.4,
+        "promptTokens": 125,
+        "completionTokens": 54,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -1083,18 +1255,21 @@
       "category": "robotics-control",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "medium",
-        "score": 0.16876666666666668,
-        "confidence": 0.28393939393939394,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.6380266666666666,
+        "confidence": 1,
+        "latencyMs": 0.926,
+        "match": true
       },
       "llmResult": {
-        "tier": "medium",
-        "confidence": 0.28393939393939394,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "high",
+        "confidence": 0.95,
+        "reasoning": "The request requires deriving complex mathematical formulations for non-linear state estimation, including specific components like Jacobians and covariance updates for a multi-sensor system.",
+        "latencyMs": 3463.9,
+        "promptTokens": 124,
+        "completionTokens": 51,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -1105,14 +1280,17 @@
         "tier": "high",
         "score": 0.2023478260869565,
         "confidence": 0.021343873517786317,
-        "latencyMs": 1,
+        "latencyMs": 1.283,
         "match": true
       },
       "llmResult": {
         "tier": "high",
-        "confidence": 0.021343873517786317,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
+        "confidence": 0.98,
+        "reasoning": "The request requires designing a complex, multi-layered security architecture involving specific hardware technologies (SGX/TrustZone), cryptographic attestation flows, and integration with cloud key management systems.",
+        "latencyMs": 2522.43,
+        "promptTokens": 114,
+        "completionTokens": 58,
+        "fallbackUsed": false,
         "match": true
       }
     },
@@ -1121,18 +1299,21 @@
       "category": "compiler-design",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "low",
-        "score": 0.053033333333333335,
-        "confidence": 0.24515151515151515,
+        "tier": "high",
+        "score": 0.20303333333333334,
+        "confidence": 0.027575757575757566,
         "latencyMs": 1,
-        "match": false
+        "match": true
       },
       "llmResult": {
-        "tier": "low",
-        "confidence": 0.24515151515151515,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "high",
+        "confidence": 0.98,
+        "reasoning": "The request requires designing a complex compiler optimization pass involving multiple advanced concepts (vectorization, DCE, alias analysis) and specific algorithm implementation (dominance frontier) in C++ using the LLVM API.",
+        "latencyMs": 4624.14,
+        "promptTokens": 116,
+        "completionTokens": 62,
+        "fallbackUsed": false,
+        "match": true
       }
     },
     {
@@ -1140,18 +1321,21 @@
       "category": "storage-systems",
       "expectedTier": "high",
       "rulesResult": {
-        "tier": "low",
-        "score": 0.0704,
-        "confidence": 0.08727272727272725,
-        "latencyMs": 1,
-        "match": false
+        "tier": "high",
+        "score": 0.22039999999999998,
+        "confidence": 0.1854545454545452,
+        "latencyMs": 1.195,
+        "match": true
       },
       "llmResult": {
-        "tier": "low",
-        "confidence": 0.08727272727272725,
-        "reasoning": "Offline simulated classification based on feature vector.",
-        "latencyMs": 45,
-        "match": false
+        "tier": "high",
+        "confidence": 0.98,
+        "reasoning": "The prompt requires designing a complex distributed system with specific advanced components like erasure coding, geo-replication, and specific database integrations.",
+        "latencyMs": 2499.29,
+        "promptTokens": 133,
+        "completionTokens": 49,
+        "fallbackUsed": false,
+        "match": true
       }
     }
   ]

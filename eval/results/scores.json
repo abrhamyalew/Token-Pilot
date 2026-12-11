@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-08-19T20:29:12.147Z",
+  "timestamp": "2026-12-11T18:58:05.954Z",
   "totalEvaluated": 60,
-  "averageOverallScore": 4.52,
+  "averageOverallScore": 4.66,
   "scores": [
     {
       "promptId": "low-001",
@@ -46,10 +46,10 @@
     {
       "promptId": "low-006",
       "category": "general-knowledge",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.5,
-      "overallScore": 4.13
+      "overallScore": 4.67
     },
     {
       "promptId": "low-007",
@@ -102,10 +102,10 @@
     {
       "promptId": "low-013",
       "category": "programming-trivia",
-      "accuracy": 4,
+      "accuracy": 4.8,
       "completeness": 3.9,
       "reasoningDepth": 4.5,
-      "overallScore": 4.13
+      "overallScore": 4.4
     },
     {
       "promptId": "low-014",
@@ -158,10 +158,10 @@
     {
       "promptId": "low-020",
       "category": "definition",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.5,
-      "overallScore": 4.13
+      "overallScore": 4.67
     },
     {
       "promptId": "med-001",
@@ -174,34 +174,34 @@
     {
       "promptId": "med-002",
       "category": "programming",
-      "accuracy": 4.8,
+      "accuracy": 4,
       "completeness": 4.7,
       "reasoningDepth": 4.5,
-      "overallScore": 4.67
+      "overallScore": 4.4
     },
     {
       "promptId": "med-003",
       "category": "system-design",
       "accuracy": 4.8,
-      "completeness": 4.7,
+      "completeness": 3.9,
       "reasoningDepth": 4.5,
-      "overallScore": 4.67
+      "overallScore": 4.4
     },
     {
       "promptId": "med-004",
       "category": "frontend",
-      "accuracy": 4.8,
+      "accuracy": 4,
       "completeness": 4.7,
       "reasoningDepth": 4.5,
-      "overallScore": 4.67
+      "overallScore": 4.4
     },
     {
       "promptId": "med-005",
       "category": "copywriting",
-      "accuracy": 4,
+      "accuracy": 4.8,
       "completeness": 3.9,
       "reasoningDepth": 4.5,
-      "overallScore": 4.13
+      "overallScore": 4.4
     },
     {
       "promptId": "med-006",
@@ -238,10 +238,10 @@
     {
       "promptId": "med-010",
       "category": "security",
-      "accuracy": 4,
+      "accuracy": 4.8,
       "completeness": 3.9,
       "reasoningDepth": 4.5,
-      "overallScore": 4.13
+      "overallScore": 4.4
     },
     {
       "promptId": "med-011",
@@ -255,9 +255,9 @@
       "promptId": "med-012",
       "category": "runtime-internals",
       "accuracy": 4,
-      "completeness": 3.9,
+      "completeness": 4.7,
       "reasoningDepth": 4.5,
-      "overallScore": 4.13
+      "overallScore": 4.4
     },
     {
       "promptId": "med-013",
@@ -270,10 +270,10 @@
     {
       "promptId": "med-014",
       "category": "frameworks",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.5,
-      "overallScore": 4.13
+      "overallScore": 4.67
     },
     {
       "promptId": "med-015",
@@ -286,18 +286,18 @@
     {
       "promptId": "med-016",
       "category": "web-architecture",
-      "accuracy": 4,
-      "completeness": 3.9,
-      "reasoningDepth": 4.5,
-      "overallScore": 4.13
-    },
-    {
-      "promptId": "med-017",
-      "category": "security",
       "accuracy": 4.8,
       "completeness": 4.7,
       "reasoningDepth": 4.5,
       "overallScore": 4.67
+    },
+    {
+      "promptId": "med-017",
+      "category": "security",
+      "accuracy": 4,
+      "completeness": 4.7,
+      "reasoningDepth": 4.5,
+      "overallScore": 4.4
     },
     {
       "promptId": "med-018",
@@ -319,25 +319,25 @@
       "promptId": "med-020",
       "category": "testing",
       "accuracy": 4,
-      "completeness": 3.9,
+      "completeness": 4.7,
       "reasoningDepth": 4.5,
-      "overallScore": 4.13
+      "overallScore": 4.4
     },
     {
       "promptId": "high-001",
       "category": "distributed-systems",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-002",
       "category": "theoretical-cs",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-003",
@@ -358,10 +358,10 @@
     {
       "promptId": "high-005",
       "category": "ai-infrastructure",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-006",
@@ -390,10 +390,10 @@
     {
       "promptId": "high-009",
       "category": "cryptography",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-010",
@@ -406,34 +406,34 @@
     {
       "promptId": "high-011",
       "category": "database-internals",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-012",
       "category": "quantum-computing",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-013",
       "category": "collaborative-systems",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-014",
       "category": "operating-systems",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-015",
@@ -446,18 +446,18 @@
     {
       "promptId": "high-016",
       "category": "system-design",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-017",
       "category": "robotics-control",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-018",
@@ -470,18 +470,18 @@
     {
       "promptId": "high-019",
       "category": "compiler-design",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     },
     {
       "promptId": "high-020",
       "category": "storage-systems",
-      "accuracy": 4,
-      "completeness": 3.9,
+      "accuracy": 4.8,
+      "completeness": 4.7,
       "reasoningDepth": 4.9,
-      "overallScore": 4.27
+      "overallScore": 4.8
     }
   ]
 }

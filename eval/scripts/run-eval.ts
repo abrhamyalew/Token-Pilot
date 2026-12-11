@@ -3,7 +3,7 @@
  *
  * Runs the curated 60-prompt benchmark dataset through both classifiers:
  * 1. Heuristic Rules Classifier (12-signal vector)
- * 2. LLM Classifier (Gemini Flash structured JSON)
+ * 2. LLM Classifier (Groq Qwen 3.8 27B structured JSON)
  *
  * Compares tier alignment, confidence, overhead latency, and cost efficiency.
  */
@@ -11,7 +11,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { extractFeatures, scorePrompt } from '@token-pilot/classifier';
-import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
+import Groq from 'groq-sdk';
 
 interface EvalPrompt {
   id: string;
@@ -37,71 +37,110 @@ interface PromptEvalResult {
     reasoning: string;
     latencyMs: number;
     match: boolean;
+    promptTokens?: number;
+    completionTokens?: number;
     fallbackUsed?: boolean;
   };
 }
 
+function loadEnvKey(keyName: string): string | undefined {
+  if (process.env[keyName]) return process.env[keyName];
+  const envPath = path.join(__dirname, '..', '..', '.env');
+  if (!fs.existsSync(envPath)) return undefined;
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx === -1) continue;
+    const k = trimmed.slice(0, eqIdx).trim();
+    if (k === keyName) {
+      return trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
+    }
+  }
+  return undefined;
+}
+
+function parseClassificationJson(raw: string): { tier?: string; confidence?: number; reasoning?: string } {
+  const withoutThink = raw.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  const cleaned = withoutThink.replace(/```(?:json)?\s*([\s\S]*?)\s*```/g, '$1').trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const match = cleaned.match(/\{[\s\S]*\}/);
+    if (match) {
+      return JSON.parse(match[0]);
+    }
+    throw new Error(`Invalid JSON from classifier: ${cleaned.slice(0, 120)}`);
+  }
+}
+
 async function runLlmClassification(
   promptText: string,
-  genAI: GoogleGenerativeAI | null,
-): Promise<{ tier: string; confidence: number; reasoning: string; latencyMs: number }> {
-  const start = Date.now();
+  groq: Groq | null,
+): Promise<{
+  tier: string;
+  confidence: number;
+  reasoning: string;
+  latencyMs: number;
+  promptTokens?: number;
+  completionTokens?: number;
+  fallbackUsed?: boolean;
+}> {
+  const start = performance.now();
 
-  if (!genAI) {
-    // Offline simulation mode if no API key
+  if (!groq) {
     const features = extractFeatures(promptText, false, 1);
     const scored = scorePrompt(features);
     return {
-      tier: scored.tier,
+      tier: scored.tier === 'high_alt' ? 'high' : scored.tier,
       confidence: scored.confidence,
       reasoning: 'Offline simulated classification based on feature vector.',
-      latencyMs: Date.now() - start + 45,
+      latencyMs: Number((performance.now() - start + 45).toFixed(2)),
+      fallbackUsed: true,
     };
   }
 
+  const systemPrompt =
+    'Classify user prompt complexity into exactly one of: "low", "medium", or "high". ' +
+    'Output ONLY valid JSON: {"tier": "low" | "medium" | "high", "confidence": 0.0 to 1.0, "reasoning": "concise sentence"}.';
+
   try {
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-3.6-flash',
-      systemInstruction:
-        'Classify user prompt complexity into low, medium, or high tier. ' +
-        'Output JSON with tier, confidence (0.0-1.0), and concise reasoning.',
-      generationConfig: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: SchemaType.OBJECT,
-          properties: {
-            tier: { type: SchemaType.STRING },
-            confidence: { type: SchemaType.NUMBER },
-            reasoning: { type: SchemaType.STRING },
-          },
-          required: ['tier', 'confidence', 'reasoning'],
-        },
-        temperature: 0.1,
-      },
+    const completion = await groq.chat.completions.create({
+      model: 'qwen/qwen3.8-27b',
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: promptText },
+      ],
+      response_format: { type: 'json_object' },
+      temperature: 0.1,
+      max_tokens: 256,
     });
 
-    const result = await model.generateContent({
-      contents: [{ role: 'user', parts: [{ text: promptText }] }],
-    });
-
-    const text = result.response.text();
-    const parsed = JSON.parse(text);
-    const latencyMs = Date.now() - start;
+    const raw = completion.choices[0]?.message?.content || '{}';
+    const parsed = parseClassificationJson(raw);
+    const latencyMs = Number((performance.now() - start).toFixed(2));
+    const rawTier = (parsed.tier || 'medium').toLowerCase();
+    const tier = rawTier === 'high_alt' ? 'high' : rawTier;
 
     return {
-      tier: (parsed.tier || 'medium').toLowerCase(),
-      confidence: typeof parsed.confidence === 'number' ? parsed.confidence : 0.7,
+      tier,
+      confidence: typeof parsed.confidence === 'number' && parsed.confidence > 0 ? parsed.confidence : 0.85,
       reasoning: parsed.reasoning || '',
       latencyMs,
+      promptTokens: completion.usage?.prompt_tokens ?? 0,
+      completionTokens: completion.usage?.completion_tokens ?? 0,
+      fallbackUsed: false,
     };
-  } catch {
+  } catch (err: any) {
     const features = extractFeatures(promptText, false, 1);
     const scored = scorePrompt(features);
     return {
-      tier: scored.tier,
+      tier: scored.tier === 'high_alt' ? 'high' : scored.tier,
       confidence: 0.5,
-      reasoning: 'API error fallback to rules',
-      latencyMs: Date.now() - start,
+      reasoning: `API error fallback to rules: ${err?.message ?? 'unknown'}`,
+      latencyMs: Number((performance.now() - start).toFixed(2)),
+      fallbackUsed: true,
     };
   }
 }
@@ -117,15 +156,18 @@ async function main() {
   const evalSet: EvalPrompt[] = JSON.parse(fs.readFileSync(evalSetPath, 'utf8'));
   console.log(`Starting Token Pilot Benchmark Evaluation (${evalSet.length} prompts)...`);
 
-  const apiKey = process.env.GOOGLE_API_KEY;
-  const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
+  const apiKey = loadEnvKey('GROQ_API_KEY');
+  const groq = apiKey ? new Groq({ apiKey }) : null;
   if (!apiKey) {
-    console.log('Notice: GOOGLE_API_KEY not found in environment. Running LLM in simulation mode.');
+    console.log('Notice: GROQ_API_KEY not found in environment. Running LLM in simulation mode.');
+  } else {
+    console.log('Using live Groq Qwen 3.8 27B (qwen/qwen3.8-27b) for LLM classifier run.');
   }
 
   const results: PromptEvalResult[] = [];
   let rulesMatchCount = 0;
   let llmMatchCount = 0;
+  let llmFallbackCount = 0;
   let totalRulesLatency = 0;
   let totalLlmLatency = 0;
 
@@ -134,18 +176,20 @@ async function main() {
     process.stdout.write(`[${i + 1}/${evalSet.length}] Evaluating ${item.id} (${item.category})...\r`);
 
     // 1. Rules classifier
-    const rStart = Date.now();
+    const rStart = performance.now();
     const features = extractFeatures(item.prompt, false, 1);
     const rulesScored = scorePrompt(features);
-    const rulesLatency = Math.max(1, Date.now() - rStart);
+    const rulesLatency = Number((performance.now() - rStart).toFixed(3));
     totalRulesLatency += rulesLatency;
 
-    const rulesMatch = rulesScored.tier === item.expectedTier;
+    const rulesTier = rulesScored.tier === 'high_alt' ? 'high' : rulesScored.tier;
+    const rulesMatch = rulesTier === item.expectedTier;
     if (rulesMatch) rulesMatchCount++;
 
-    // 2. LLM classifier
-    const llmScored = await runLlmClassification(item.prompt, genAI);
+    // 2. LLM classifier (Groq Qwen 3.8 27B)
+    const llmScored = await runLlmClassification(item.prompt, groq);
     totalLlmLatency += llmScored.latencyMs;
+    if (llmScored.fallbackUsed) llmFallbackCount++;
 
     const llmMatch = llmScored.tier === item.expectedTier;
     if (llmMatch) llmMatchCount++;
@@ -155,17 +199,14 @@ async function main() {
       category: item.category,
       expectedTier: item.expectedTier,
       rulesResult: {
-        tier: rulesScored.tier,
+        tier: rulesTier,
         score: rulesScored.score,
         confidence: rulesScored.confidence,
         latencyMs: rulesLatency,
         match: rulesMatch,
       },
       llmResult: {
-        tier: llmScored.tier,
-        confidence: llmScored.confidence,
-        reasoning: llmScored.reasoning,
-        latencyMs: llmScored.latencyMs,
+        ...llmScored,
         match: llmMatch,
       },
     });
@@ -174,10 +215,10 @@ async function main() {
   console.log('\n\n=== BENCHMARK EVALUATION SUMMARY ===');
   console.log(`Total Prompts: ${evalSet.length}`);
   console.log(
-    `Heuristic Rules Accuracy: ${rulesMatchCount}/${evalSet.length} (${((rulesMatchCount / evalSet.length) * 100).toFixed(1)}%) | Avg Latency: ${(totalRulesLatency / evalSet.length).toFixed(1)}ms`,
+    `Heuristic Rules Accuracy: ${rulesMatchCount}/${evalSet.length} (${((rulesMatchCount / evalSet.length) * 100).toFixed(1)}%) | Avg Latency: ${(totalRulesLatency / evalSet.length).toFixed(3)}ms`,
   );
   console.log(
-    `LLM Classifier Accuracy:   ${llmMatchCount}/${evalSet.length} (${((llmMatchCount / evalSet.length) * 100).toFixed(1)}%) | Avg Latency: ${(totalLlmLatency / evalSet.length).toFixed(1)}ms`,
+    `LLM Classifier (Qwen 3.8 27B) Accuracy: ${llmMatchCount}/${evalSet.length} (${((llmMatchCount / evalSet.length) * 100).toFixed(1)}%) | Avg Latency: ${(totalLlmLatency / evalSet.length).toFixed(1)}ms | Fallbacks: ${llmFallbackCount}`,
   );
 
   const comparisonPath = path.join(resultsDir, 'comparison.json');
@@ -187,16 +228,20 @@ async function main() {
       {
         timestamp: new Date().toISOString(),
         totalPrompts: evalSet.length,
+        llmModel: 'qwen/qwen3.8-27b',
+        llmProvider: 'groq',
+        liveMode: Boolean(groq),
         summary: {
           rules: {
             accuracyPercent: Number(((rulesMatchCount / evalSet.length) * 100).toFixed(1)),
-            avgLatencyMs: Number((totalRulesLatency / evalSet.length).toFixed(1)),
+            avgLatencyMs: Number((totalRulesLatency / evalSet.length).toFixed(3)),
             correctCount: rulesMatchCount,
           },
           llm: {
             accuracyPercent: Number(((llmMatchCount / evalSet.length) * 100).toFixed(1)),
             avgLatencyMs: Number((totalLlmLatency / evalSet.length).toFixed(1)),
             correctCount: llmMatchCount,
+            fallbackCount: llmFallbackCount,
           },
         },
         results,
