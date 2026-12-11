@@ -23,11 +23,23 @@ const models: Record<string, ModelConfig> = {
     outputCostPer1kTokens: 0.0,       // Free tier (paid: $0.79/1M = $0.00079/1K)
     maxTokens: 32_768,                // 32K max output, 128K context window
   },
+  'deepseek-flash': {
+    provider: 'deepseek',
+    inputCostPer1kTokens: 0.000_15,   // DeepSeek-V4.1-Flash: $0.15/1M off-peak ($0.30/1M peak)
+    outputCostPer1kTokens: 0.000_60,  // DeepSeek-V4.1-Flash: $0.60/1M off-peak ($1.20/1M peak)
+    maxTokens: 384_000,               // 384K max output, 1M context window
+  },
   'deepseek-v4-flash': {
     provider: 'deepseek',
-    inputCostPer1kTokens: 0.000_15,   // $0.15/1M off-peak ($0.30/1M peak)
-    outputCostPer1kTokens: 0.000_60,  // $0.60/1M off-peak ($1.20/1M peak)
-    maxTokens: 384_000,               // 384K max output, 1M context window
+    inputCostPer1kTokens: 0.000_15,   // Alias for DeepSeek-V4.1-Flash off-peak
+    outputCostPer1kTokens: 0.000_60,
+    maxTokens: 384_000,
+  },
+  'gpt-6.1-terra': {
+    provider: 'openai',
+    inputCostPer1kTokens: 0.001,      // $1.00/1M tokens
+    outputCostPer1kTokens: 0.005,     // $5.00/1M tokens
+    maxTokens: 128_000,               // 128K max output, 1.05M context window
   },
   'gpt-5.5': {
     provider: 'openai',
@@ -91,7 +103,7 @@ const models: Record<string, ModelConfig> = {
 const tiers: Record<Tier, TierConfig> = {
   low:      { model: 'qwen/qwen3.8-27b',      provider: 'groq' },
   medium:   { model: 'gemini-3.6-flash',      provider: 'google' },
-  high:     { model: 'gpt-5.5',               provider: 'openai' },
+  high:     { model: 'gpt-6.1-terra',         provider: 'openai' },
   high_alt: { model: 'claude-fable-5-2',      provider: 'anthropic' },
 };
 

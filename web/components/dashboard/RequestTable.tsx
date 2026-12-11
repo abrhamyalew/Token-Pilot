@@ -225,7 +225,7 @@ function ExpandedDetails({
               <span className="mono">{formatCost(request.actualCost)}</span>
             </div>
             <div className={styles.detailRow}>
-              <span>Frontier (GPT-5.5 Pro):</span>
+              <span>Frontier (Claude Fable 5.2):</span>
               <span className="mono">{formatCost(request.frontierCost)}</span>
             </div>
             <div className={styles.detailRow}>

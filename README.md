@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/abrhamyalew/Token-Pilot"><img src="https://img.shields.io/badge/tests-154%20passing-brightgreen?style=flat-square&logo=vitest&logoColor=white" alt="Tests" /></a>
   <a href="https://github.com/abrhamyalew/Token-Pilot"><img src="https://img.shields.io/badge/classification_latency-1.93ms-blue?style=flat-square&logo=speedtest&logoColor=white" alt="Classification Latency" /></a>
-  <a href="https://github.com/abrhamyalew/Token-Pilot"><img src="https://img.shields.io/badge/cost_reduction-65.8%25--71.8%25-success?style=flat-square" alt="Cost Reduction" /></a>
+  <a href="https://github.com/abrhamyalew/Token-Pilot"><img src="https://img.shields.io/badge/cost_reduction-89.2%25--95.2%25-success?style=flat-square" alt="Cost Reduction" /></a>
   <a href="https://github.com/abrhamyalew/Token-Pilot"><img src="https://img.shields.io/badge/API-OpenAI%20Compatible-412991?style=flat-square&logo=openai&logoColor=white" alt="API" /></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
   <a href="https://nestjs.com/"><img src="https://img.shields.io/badge/NestJS-10-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS" /></a>
@@ -14,7 +14,7 @@
 
 > **Deterministic Sub-5ms Intelligent Prompt Router & Cost Optimizer for Large Language Models**
 
-Token Pilot is an open-source, drop-in LLM gateway that analyzes prompt complexity in real time and routes requests to the cheapest capable model tier. By evaluating prompts across a 12-signal heuristic vector in **1.93ms average latency** (verified by benchmark, **91.7%** exact tier match), Token Pilot eliminates the latency and API cost of using an LLM to classify another LLM while cutting projected downstream inference bills by **65.8% to 71.8%** (compared against a Claude Fable 5.2 frontier baseline).
+Token Pilot is an open-source, drop-in LLM gateway that analyzes prompt complexity in real time and routes requests to the cheapest capable model tier. By evaluating prompts across a 12-signal heuristic vector in **1.93ms average latency** (verified by benchmark, **91.7%** exact tier match), Token Pilot eliminates the latency and API cost of using an LLM to classify another LLM while cutting projected downstream inference bills by **89.2% to 95.2%** (compared against a Claude Fable 5.2 frontier baseline).
 
 ---
 
@@ -29,7 +29,7 @@ Evaluated against the 60-prompt multi-domain dataset in [eval/prompts/eval-set.j
 | Metric | Heuristic Rules Engine | LLM Classifier (Qwen 3.8 27B on Groq) | Frontier Baseline (Claude Fable 5.2) | Evidence Source |
 |:-------|:-----------------------|:--------------------------------------|:-------------------------------------|:----------------|
 | **Classification Latency** | **1.93 ms** (avg) | 2,006.1 ms (avg, live API) | N/A (routes all to max tier) | [eval/results/comparison.json](file:///d:/Projects/token-pilot/eval/results/comparison.json#L8) |
-| **Projected Cost Savings** | **71.8%** free tier (**65.8%** paid) | **68.1%** free tier (**60.6%** paid) | 0.0% (baseline) | [eval/results/pareto.svg](file:///d:/Projects/token-pilot/eval/results/pareto.svg) |
+| **Projected Cost Savings** | **95.2%** free tier (**89.2%** paid) | **94.6%** free tier (**87.0%** paid) | 0.0% (baseline) | [eval/results/pareto.svg](file:///d:/Projects/token-pilot/eval/results/pareto.svg) |
 | **Alignment Rubric Score** | **4.66 / 5.00** | **4.66 / 5.00** | Reference baseline | [eval/results/scores.json](file:///d:/Projects/token-pilot/eval/results/scores.json#L4) |
 | **Classification Cost** | **$0.0000** (Zero API calls) | **$0.0000** (Groq Free Tier; ~$0.00028 paid) | $0.0000 | Pure TypeScript / Groq LPU |
 | **Exact Tier Match Rate** | **91.7%** (55/60) | **90.0%** (54/60) | N/A | [eval/results/comparison.json](file:///d:/Projects/token-pilot/eval/results/comparison.json#L7) |
@@ -71,8 +71,8 @@ Rates are defined in [src/shared/cost-registry/registry.ts](file:///d:/Projects/
 | **LOW** | `qwen/qwen3.8-27b` | Groq | **$0.00** (Free Tier; $0.80 paid) | **$0.00** (Free Tier; $4.00 paid) | 16,384 | 131,072 |
 | **LOW (Alt)** | `llama-3.3-70b-versatile` | Groq | **$0.00** (Free Tier; $0.59 paid) | **$0.00** (Free Tier; $0.79 paid) | 32,768 | 128,000 |
 | **MEDIUM** | `gemini-3.6-flash` | Google | **$0.00** (Free Tier; $0.75 promo) | **$0.00** (Free Tier; $3.75 promo) | 65,536 | 1,000,000 |
-| **MEDIUM (Alt)** | `deepseek-v4-flash` | DeepSeek | **$0.15** (off-peak) | **$0.60** (off-peak) | 384,000 | 1,000,000 |
-| **HIGH** | `gpt-5.5` | OpenAI | **$5.00** | **$30.00** | 128,000 | 1,050,000 |
+| **MEDIUM (Alt)** | `deepseek-flash` | DeepSeek | **$0.15** (off-peak) | **$0.60** (off-peak) | 384,000 | 1,000,000 |
+| **HIGH** | `gpt-6.1-terra` | OpenAI | **$1.00** | **$5.00** | 128,000 | 1,050,000 |
 | **HIGH (Opus)** | `claude-opus-5-5` | Anthropic | **$4.00** | **$20.00** | 128,000 | 1,000,000 |
 | **HIGH_ALT (Frontier)** | `claude-fable-5-2` | Anthropic | **$8.00** | **$40.00** | 128,000 | 1,000,000 |
 
@@ -80,7 +80,7 @@ Rates are defined in [src/shared/cost-registry/registry.ts](file:///d:/Projects/
 
 Token Pilot supports two classification modes on `/v1/chat/completions`:
 
-- **Heuristic Rules (`classifier: "rules"`, default)**: Deterministic 12-signal feature vector scoring in ~1.2ms with $0.00 API cost and zero external calls.
+- **Heuristic Rules (`classifier: "rules"`, default)**: Deterministic 12-signal feature vector scoring in ~1.93ms with $0.00 API cost and zero external calls.
 - **LLM Classifier (`classifier: "llm"`, recommended: `groq` / `qwen/qwen3.8-27b`)**: Uses structured JSON classification and defaults to **Qwen 3.8 27B on Groq** (`qwen/qwen3.8-27b`). Because Qwen 3.8 27B runs on Groq's free tier ($0.00 classification cost) with fast LPU inference, using it as your LLM classifier eliminates classification fees while keeping accuracy high. You can override `classifier_provider` and `classifier_model` per request or in the Configuration UI.
 
 ### Mathematical Cost Calculation
@@ -186,7 +186,7 @@ The wizard walks you through:
 1. **PostgreSQL / Supabase**: Automatically opens your Supabase dashboard and configures `DATABASE_URL`.
 2. **Groq API**: Opens Groq Console to grab free-tier API keys for Qwen 3.8 27B (recommended for both LOW-tier routing and $0.00 LLM classification) and Llama models.
 3. **Google AI Studio**: Opens AI Studio for Gemini 3.6 Flash configuration.
-4. **OpenAI**: Configures GPT-5.5 / GPT-5.5 Pro frontier keys.
+4. **OpenAI**: Configures GPT-6.1 Terra / GPT-5.5 frontier keys.
 5. **Anthropic**: Configures Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 keys.
 6. **DeepSeek (Optional)**: Configures low-cost reasoning keys.
 7. **Gateway Master Key**: Automatically generates a cryptographically secure random Bearer token (`API_KEY`) using Node crypto or OpenSSL.

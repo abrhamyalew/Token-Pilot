@@ -21,6 +21,7 @@ const CLASSIFIER_PRESETS: Record<ProviderId, { id: string; name: string }[]> = {
     { id: 'gpt-4o-mini', name: 'GPT-4o Mini (Cost Efficient)' },
     { id: 'gpt-4o', name: 'GPT-4o Omnimodel' },
     { id: 'o3-mini', name: 'o3-mini (Reasoning)' },
+    { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra' },
     { id: 'gpt-5.5', name: 'GPT-5.5' },
     { id: 'gpt-5.5-pro', name: 'GPT-5.5 Pro' },
   ],
@@ -32,7 +33,7 @@ const CLASSIFIER_PRESETS: Record<ProviderId, { id: string; name: string }[]> = {
   ],
   deepseek: [
     { id: 'deepseek-chat', name: 'DeepSeek V3 Chat (671B MoE)' },
-    { id: 'deepseek-v4-flash', name: 'DeepSeek V4 Flash' },
+    { id: 'deepseek-flash', name: 'DeepSeek V4.1 Flash' },
     { id: 'deepseek-reasoner', name: 'DeepSeek R1 Reasoner' },
   ],
 };

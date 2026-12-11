@@ -64,6 +64,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
     placeholder: 'sk-...',
     docUrl: 'https://platform.openai.com/api-keys',
     models: [
+      { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra', costDesc: '$1 / $5 per 1M tokens' },
       { id: 'gpt-5.5', name: 'GPT-5.5', costDesc: '$5 / $30 per 1M tokens' },
       { id: 'gpt-5.5-pro', name: 'GPT-5.5 Pro', costDesc: '$30 / $180 per 1M frontier' },
       { id: 'gpt-4o', name: 'GPT-4o Omnimodel', costDesc: 'Flagship general intelligence' },
@@ -96,7 +97,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
     placeholder: 'sk-...',
     docUrl: 'https://platform.deepseek.com/api_keys',
     models: [
-      { id: 'deepseek-v4-flash', name: 'DeepSeek V4 Flash', costDesc: '$0.15 / $0.60 per 1M off-peak' },
+      { id: 'deepseek-flash', name: 'DeepSeek V4.1 Flash', costDesc: '$0.15 / $0.60 per 1M off-peak' },
       { id: 'deepseek-chat', name: 'DeepSeek V3 Chat', costDesc: '671B MoE model' },
       { id: 'deepseek-reasoner', name: 'DeepSeek R1 Reasoner', costDesc: 'Open reasoning & math' },
     ],
@@ -106,7 +107,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
 export const DEFAULT_TIER_MODELS: Record<Tier, TierModelSelection> = {
   low: { provider: 'groq', model: 'qwen/qwen3.8-27b' },
   medium: { provider: 'google', model: 'gemini-3.6-flash' },
-  high: { provider: 'openai', model: 'gpt-5.5' },
+  high: { provider: 'openai', model: 'gpt-6.1-terra' },
   high_alt: { provider: 'anthropic', model: 'claude-fable-5-2' },
 };
 
@@ -279,8 +280,10 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
               parsed[tier] = { ...parsed[tier], model: 'qwen/qwen3.8-27b' };
             } else if (parsed[tier]?.model === 'claude-opus-4-8') {
               parsed[tier] = { ...parsed[tier], model: 'claude-fable-5-2' };
-            } else if (parsed[tier]?.model === 'gpt-5.5-pro' && tier === 'high') {
-              parsed[tier] = { ...parsed[tier], model: 'gpt-5.5' };
+            } else if ((parsed[tier]?.model === 'gpt-5.5-pro' || parsed[tier]?.model === 'gpt-5.5') && tier === 'high') {
+              parsed[tier] = { ...parsed[tier], model: 'gpt-6.1-terra' };
+            } else if (parsed[tier]?.model === 'deepseek-v4-flash') {
+              parsed[tier] = { ...parsed[tier], model: 'deepseek-flash' };
             }
           }
           return parsed;

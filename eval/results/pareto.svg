@@ -45,8 +45,8 @@
   <text x="720" y="440" fill="#64748b" font-size="11" text-anchor="middle">100%</text>
 
   <!-- Pareto Frontier Curve -->
-  <path d="M 100 128 Q 380 150 545 170" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6"/>
-  <text x="300" y="142" fill="#38bdf8" font-size="12" font-weight="600">Cost-Accuracy Pareto Tradeoff</text>
+  <path d="M 100 128 Q 420 145 690 171" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6"/>
+  <text x="340" y="138" fill="#38bdf8" font-size="12" font-weight="600">Cost-Accuracy Pareto Tradeoff</text>
 
   <!-- Frontier Baseline: Claude Fable 5.2 -->
   <circle cx="100" cy="128" r="7" fill="#ef4444" filter="url(#glow)"/>
@@ -54,16 +54,16 @@
   <text x="115" y="140" fill="#94a3b8" font-size="10">0% Saved | Baseline Reference</text>
 
   <!-- Point 1: Heuristic Rules -->
-  <circle cx="545" cy="171" r="9" fill="#22c55e" filter="url(#glow)"/>
-  <text x="560" y="166" fill="#86efac" font-size="13" font-weight="700">Heuristic Rules (12-Signal)</text>
-  <text x="560" y="184" fill="#cbd5e1" font-size="11">71.8% Saved (Free) | 91.7% Match | 4.66/5</text>
-  <text x="560" y="200" fill="#94a3b8" font-size="10">1.931ms Avg | $0.00 Classify Cost</text>
+  <circle cx="690" cy="171" r="9" fill="#22c55e" filter="url(#glow)"/>
+  <text x="500" y="210" fill="#86efac" font-size="13" font-weight="700">Heuristic Rules (12-Signal)</text>
+  <text x="500" y="228" fill="#cbd5e1" font-size="11">95.2% Saved (Free) | 91.7% Match | 4.66/5</text>
+  <text x="500" y="244" fill="#94a3b8" font-size="10">1.931ms Avg | $0.00 Classify Cost</text>
 
   <!-- Point 2: LLM Classifier (Qwen 3.8 27B) -->
-  <circle cx="522" cy="171" r="9" fill="#a855f7" filter="url(#glow)"/>
-  <text x="300" y="218" fill="#d8b4fe" font-size="13" font-weight="700">Qwen 3.8 27B (Groq)</text>
-  <text x="300" y="236" fill="#cbd5e1" font-size="11">68.1% Saved (Free) | 90% Match | 4.66/5</text>
-  <text x="300" y="252" fill="#94a3b8" font-size="10">2006.1ms Avg | $0.00 Groq Free Tier</text>
+  <circle cx="686" cy="171" r="9" fill="#a855f7" filter="url(#glow)"/>
+  <text x="275" y="210" fill="#d8b4fe" font-size="13" font-weight="700">Qwen 3.8 27B (Groq)</text>
+  <text x="275" y="228" fill="#cbd5e1" font-size="11">94.6% Saved (Free) | 90% Match | 4.66/5</text>
+  <text x="275" y="244" fill="#94a3b8" font-size="10">2006.1ms Avg | $0.00 Groq Free Tier</text>
 
   <!-- Legend Box -->
   <rect x="40" y="452" width="460" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>

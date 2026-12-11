@@ -8,7 +8,7 @@ describe('CostCalculatorService', () => {
   });
 
   it('delegates full cost breakdowns to the registry', () => {
-    const result = service.calculate('deepseek-v4-flash', 1000, 2000);
+    const result = service.calculate('deepseek-flash', 1000, 2000);
 
     expect(result.actualCost).toBeCloseTo(0.00135);
     expect(result.frontierCost).toBeCloseTo(0.088);
@@ -17,7 +17,7 @@ describe('CostCalculatorService', () => {
   });
 
   it('calculates direct model and frontier costs', () => {
-    expect(service.modelCost('gpt-5.5', 1000, 1000)).toBeCloseTo(0.035);
+    expect(service.modelCost('gpt-6.1-terra', 1000, 1000)).toBeCloseTo(0.006);
     expect(service.frontierCost(1000, 1000)).toBeCloseTo(0.048);
   });
 });

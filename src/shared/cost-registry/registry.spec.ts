@@ -22,10 +22,11 @@ describe('cost registry', () => {
   });
 
   it('calculates model cost from input and output token rates', () => {
+    expect(calculateCost('gpt-6.1-terra', 1000, 1000)).toBeCloseTo(0.006);
     expect(calculateCost('gpt-5.5', 1000, 1000)).toBeCloseTo(0.035);
     expect(calculateCost('gpt-5.5-pro', 1000, 1000)).toBeCloseTo(0.21);
     expect(calculateCost('claude-opus-5-5', 1000, 1000)).toBeCloseTo(0.024);
-    expect(calculateCost('deepseek-v4-flash', 1000, 2000)).toBeCloseTo(0.00135);
+    expect(calculateCost('deepseek-flash', 1000, 2000)).toBeCloseTo(0.00135);
   });
 
   it('uses claude-fable-5-2 as the frontier baseline', () => {

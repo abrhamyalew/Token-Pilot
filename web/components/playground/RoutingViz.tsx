@@ -46,7 +46,7 @@ const TIER_DESCRIPTIONS: Record<string, { title: string; desc: string; range: st
     title: 'High Complexity',
     desc: 'Advanced software architecture, multi-constraint coding, and algorithmic problems routed to high-capacity reasoning models.',
     range: 'Score: 0.201 - 0.420',
-    models: 'e.g. GPT-5.5, Claude Opus 5.5',
+    models: 'e.g. GPT-6.1 Terra, Claude Opus 5.5',
   },
   high_alt: {
     title: 'Ultra High (High Alt)',
