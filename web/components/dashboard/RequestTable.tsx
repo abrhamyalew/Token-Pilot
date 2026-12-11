@@ -85,7 +85,7 @@ export function RequestTable({ requests }: Props) {
                   </td>
                   <td>
                     <span className="mono" style={{ fontSize: '0.725rem', opacity: 0.85 }}>
-                      {r.classifier === 'llm' ? 'Gemini Flash' : 'Rules'}
+                      {r.classifier === 'llm' ? 'LLM Classifier' : 'Rules'}
                       {r.fallbackFrom && ' (Fallback)'}
                     </span>
                   </td>
@@ -186,7 +186,7 @@ function ExpandedDetails({
             <div className={styles.detailRow}>
               <span>Classifier Engine:</span>
               <span className="mono">
-                {request.classifier === 'llm' ? 'Gemini Flash' : 'Heuristic Rules'}
+                {request.classifier === 'llm' ? 'LLM Classifier' : 'Heuristic Rules'}
                 {request.fallbackFrom && ` (Fallback from ${request.fallbackFrom})`}
               </span>
             </div>

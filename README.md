@@ -68,12 +68,19 @@ Rates are defined in [src/shared/cost-registry/registry.ts](file:///d:/Projects/
 
 | Tier | Default Model | Provider | Input / 1M Tokens | Output / 1M Tokens | Max Output Tokens | Context Window |
 |:-----|:--------------|:---------|:------------------|:-------------------|:------------------|:---------------|
-| **LOW** | `qwen/qwen3.6-27b` | Groq | **$0.00** | **$0.00** | 32,768 | 128,000 |
+| **LOW** | `qwen/qwen3.8-27b` | Groq | **$0.00** (Free Tier) | **$0.00** (Free Tier) | 32,768 | 128,000 |
 | **LOW (Alt)** | `llama-3.3-70b-versatile` | Groq | **$0.00** (Free Tier) | **$0.00** (Free Tier) | 32,768 | 128,000 |
 | **MEDIUM** | `gemini-3.6-flash` | Google | **$0.00** (Free Tier) | **$0.00** (Free Tier) | 65,536 | 1,000,000 |
 | **MEDIUM (Alt)** | `deepseek-v4-flash` | DeepSeek | **$0.14** | **$0.28** | 384,000 | 1,000,000 |
 | **HIGH** | `gpt-5.5-pro` | OpenAI | **$15.00** | **$60.00** | 128,000 | 1,050,000 |
 | **HIGH_ALT** | `claude-opus-4-8` | Anthropic | **$15.00** | **$75.00** | 128,000 | 1,000,000 |
+
+### Classifier Modes & Recommended Model
+
+Token Pilot supports two classification modes on `/v1/chat/completions`:
+
+- **Heuristic Rules (`classifier: "rules"`, default)**: Deterministic 12-signal feature vector scoring in ~1.2ms with $0.00 API cost and zero external calls.
+- **LLM Classifier (`classifier: "llm"`, recommended: `groq` / `qwen/qwen3.8-27b`)**: Uses structured JSON classification and defaults to **Qwen 3.8 27B on Groq** (`qwen/qwen3.8-27b`). Because Qwen 3.8 27B runs on Groq's free tier ($0.00 classification cost) with fast LPU inference, using it as your LLM classifier eliminates classification fees while keeping accuracy high. You can override `classifier_provider` and `classifier_model` per request or in the Configuration UI.
 
 ### Mathematical Cost Calculation
 
@@ -176,7 +183,7 @@ npm run wizard
 
 The wizard walks you through:
 1. **PostgreSQL / Supabase**: Automatically opens your Supabase dashboard and configures `DATABASE_URL`.
-2. **Groq API**: Opens Groq Console to grab free/low-tier API keys for Qwen and Llama models.
+2. **Groq API**: Opens Groq Console to grab free-tier API keys for Qwen 3.8 27B (recommended for both LOW-tier routing and $0.00 LLM classification) and Llama models.
 3. **Google AI Studio**: Opens AI Studio for Gemini 3.6 Flash configuration.
 4. **OpenAI**: Configures GPT-5.5 Pro frontier keys.
 5. **Anthropic**: Configures Claude Opus / Sonnet keys.

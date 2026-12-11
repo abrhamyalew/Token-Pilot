@@ -19,9 +19,9 @@ export interface ChatRequest {
   stream?: boolean;
   /** Select classifier: 'rules' (default), 'llm', or 'trained' */
   classifier?: ClassifierType;
-  /** Chosen provider for LLM classifier (e.g. 'google', 'groq', 'openai') */
+  /** Chosen provider for LLM classifier (e.g. 'groq', 'google', 'openai') */
   classifier_provider?: string;
-  /** Chosen model for LLM classifier (e.g. 'gemini-3.6-flash', 'llama-3.3-70b-versatile', 'gpt-4o-mini') */
+  /** Chosen model for LLM classifier (e.g. 'qwen/qwen3.8-27b', 'gemini-3.6-flash', 'gpt-4o-mini') */
   classifier_model?: string;
   /** Dedicated API key for the LLM classifier */
   classifier_api_key?: string;
@@ -93,9 +93,9 @@ export interface RoutingMetadata {
   reasoning?: string;
   /** Classification latency in ms */
   classify_latency_ms?: number;
-  /** Which provider was used for LLM classification (e.g. 'google', 'groq') */
+  /** Which provider was used for LLM classification (e.g. 'groq', 'google') */
   classifier_provider?: string;
-  /** Which model was used for LLM classification (e.g. 'gemini-3.6-flash') */
+  /** Which model was used for LLM classification (e.g. 'qwen/qwen3.8-27b') */
   classifier_model?: string;
   /** If fallback occurred (e.g. from llm to rules) */
   fallback_from?: string;
