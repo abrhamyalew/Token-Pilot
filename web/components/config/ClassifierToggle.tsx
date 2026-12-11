@@ -6,15 +6,15 @@ import styles from './ClassifierToggle.module.css';
 
 const CLASSIFIER_PRESETS: Record<ProviderId, { id: string; name: string }[]> = {
   google: [
-    { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash (Recommended / Fast)' },
+    { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash (Fast)' },
     { id: 'gemini-2.0-flash-lite', name: 'Gemini 2.0 Flash Lite (Ultra-fast)' },
     { id: 'gemini-2.0-flash', name: 'Gemini 2.0 Flash' },
     { id: 'gemini-1.5-pro', name: 'Gemini 1.5 Pro' },
   ],
   groq: [
+    { id: 'qwen/qwen3.8-27b', name: 'Qwen 3.8 27B (Recommended / Free)' },
     { id: 'llama-3.3-70b-versatile', name: 'Llama 3.3 70B Versatile (Fast LPU)' },
     { id: 'llama-3.1-8b-instant', name: 'Llama 3.1 8B Instant (Ultra-low latency)' },
-    { id: 'qwen/qwen3.6-27b', name: 'Qwen 3.6 27B' },
     { id: 'mixtral-8x7b-32768', name: 'Mixtral 8x7B (32k)' },
   ],
   openai: [
@@ -90,7 +90,7 @@ export function ClassifierToggle() {
     setLlmClassifierApiKey(e.target.value);
   };
 
-  const availablePresets = CLASSIFIER_PRESETS[llmClassifierProvider] || CLASSIFIER_PRESETS.google;
+  const availablePresets = CLASSIFIER_PRESETS[llmClassifierProvider] || CLASSIFIER_PRESETS.groq;
   const hasSavedByKey = !!apiKeys[llmClassifierProvider];
   const isKeyActive = !!(llmClassifierApiKey || hasSavedByKey);
 
@@ -138,11 +138,11 @@ export function ClassifierToggle() {
             <span className={styles.optionTagAi}>AI Powered</span>
           </div>
           <p className={styles.optionDesc}>
-            Uses any LLM model to classify reasoning depth via structured JSON.
-            Supports all 5 providers and custom model identifiers.
+            Uses an LLM to classify reasoning depth via structured JSON.
+            Defaults to Qwen 3.8 27B on Groq (free tier, $0.00) and supports all 5 providers.
           </p>
           <div className={styles.optionStats}>
-            <span className={styles.statItem}>Latency: ~150ms</span>
+            <span className={styles.statItem}>Cost: $0.00 (Groq Free)</span>
             <span className={styles.statItem}>Fallback: Auto</span>
           </div>
         </button>
@@ -168,8 +168,8 @@ export function ClassifierToggle() {
                 value={llmClassifierProvider}
                 onChange={handleProviderChange}
               >
+                <option value="groq">Groq (Recommended / Free LPU)</option>
                 <option value="google">Google AI Studio (Gemini)</option>
-                <option value="groq">Groq (LPU Inference)</option>
                 <option value="openai">OpenAI</option>
                 <option value="anthropic">Anthropic (Claude)</option>
                 <option value="deepseek">DeepSeek</option>
@@ -235,7 +235,7 @@ export function ClassifierToggle() {
           </div>
 
           <div className={styles.note}>
-            Note: You can pick any of the 5 providers, choose a preset or type a custom model ID, and supply a dedicated key or rely on your saved BYOK keys.
+            Recommended: Use Groq with Qwen 3.8 27B (qwen/qwen3.8-27b) for free-tier classification ($0.00). You can also switch providers, enter a custom model ID, or rely on your saved BYOK keys.
           </div>
         </div>
       )}

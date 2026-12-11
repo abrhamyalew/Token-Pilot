@@ -15,7 +15,7 @@ const PIPELINE_STAGES = [
   {
     id: 'score',
     label: 'Score complexity',
-    tooltip: 'Evaluates complexity either via 12-signal heuristic weights or Gemini Flash structured JSON reasoning.',
+    tooltip: 'Evaluates complexity either via 12-signal heuristic weights or LLM (defaults to Qwen 3.8 27B on Groq) structured JSON reasoning.',
   },
   {
     id: 'resolve',
@@ -34,7 +34,7 @@ const TIER_DESCRIPTIONS: Record<string, { title: string; desc: string; range: st
     title: 'Low Complexity',
     desc: 'Simple Q&A, definitions, greetings, and basic text queries routed to fast, cost-free or ultra-cheap models.',
     range: 'Score: 0.000 - 0.080',
-    models: 'e.g. Llama 3.1 8B, Gemini Flash Lite',
+    models: 'e.g. Qwen 3.8 27B, Llama 3.1 8B',
   },
   medium: {
     title: 'Medium Complexity',

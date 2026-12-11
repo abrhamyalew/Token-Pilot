@@ -9,7 +9,7 @@ interface Props {
 }
 
 const PROVIDERS = [
-  { key: 'groq',      label: 'Groq Cloud Engine',    tier: 'low',      protocol: 'Llama 3.3 70B' },
+  { key: 'groq',      label: 'Groq Cloud Engine',    tier: 'low',      protocol: 'Qwen 3.8 27B' },
   { key: 'google',    label: 'Google AI Studio',     tier: 'medium',   protocol: 'Gemini 3.6 Flash' },
   { key: 'openai',    label: 'OpenAI API Gateway',   tier: 'high',     protocol: 'GPT-5.5 Pro' },
   { key: 'anthropic', label: 'Anthropic Claude API',  tier: 'high_alt', protocol: 'Claude Opus 4.8' },

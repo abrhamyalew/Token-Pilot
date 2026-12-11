@@ -60,7 +60,7 @@ describe('ProviderRegistryService', () => {
 
     expect(registry.getAdapterForTier('low')).toEqual({
       adapter: adapters.groq,
-      model: 'qwen/qwen3.6-27b',
+      model: 'qwen/qwen3.8-27b',
       provider: 'groq',
     });
     expect(registry.getAdapterForTier('high_alt')).toEqual({

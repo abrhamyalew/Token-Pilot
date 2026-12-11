@@ -11,7 +11,7 @@ import { Tier, ModelConfig, TierConfig } from '../types';
 // --- Model Pricing -----------------------------------------------------------
 
 const models: Record<string, ModelConfig> = {
-  'qwen/qwen3.6-27b': {
+  'qwen/qwen3.8-27b': {
     provider: 'groq',
     inputCostPer1kTokens: 0.0,        // Free tier
     outputCostPer1kTokens: 0.0,       // Free tier
@@ -77,7 +77,7 @@ const models: Record<string, ModelConfig> = {
 // --- Tier to Model Mapping ---------------------------------------------------
 
 const tiers: Record<Tier, TierConfig> = {
-  low:      { model: 'qwen/qwen3.6-27b',      provider: 'groq' },
+  low:      { model: 'qwen/qwen3.8-27b',      provider: 'groq' },
   medium:   { model: 'gemini-3.6-flash',              provider: 'google' },
   high:     { model: 'gpt-5.5-pro',                   provider: 'openai' },
   high_alt: { model: 'claude-opus-4-8',               provider: 'anthropic' },

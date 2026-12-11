@@ -178,7 +178,7 @@ if [[ -n "$DATABASE_URL" ]]; then
 fi
 
 stage "Groq API: Low-Cost / Free Tier"
-say "Groq powers fast, low-cost execution for simple prompt queries (e.g. Llama 3.3)."
+say "Groq powers fast, free-tier inference for simple prompts and LLM classification (e.g. Qwen 3.8 27B, Llama 3.3)."
 open_url "https://console.groq.com/keys"
 step "In Groq Console, click 'Create API Key'."
 step "Name the key 'token-pilot' and copy the secret key (starts with gsk_)."

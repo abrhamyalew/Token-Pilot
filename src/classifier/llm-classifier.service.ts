@@ -15,8 +15,8 @@ export interface LlmClassifyOptions {
 }
 
 const DEFAULT_MODELS: Record<ByokProvider, string> = {
+  groq: 'qwen/qwen3.8-27b',
   google: 'gemini-3.6-flash',
-  groq: 'llama-3.3-70b-versatile',
   openai: 'gpt-4o-mini',
   anthropic: 'claude-3-5-haiku',
   deepseek: 'deepseek-chat',
@@ -180,7 +180,7 @@ export class LlmClassifierService {
     promptText: string,
     options?: LlmClassifyOptions,
   ): Promise<LlmClassificationOutput> {
-    const provider = (options?.provider || 'google').toLowerCase() as ByokProvider;
+    const provider = (options?.provider || 'groq').toLowerCase() as ByokProvider;
     const key =
       options?.apiKey ||
       options?.userApiKeys?.[provider] ||
@@ -194,7 +194,7 @@ export class LlmClassifierService {
       validateByokKey(provider, key);
     }
 
-    const modelName = options?.model || DEFAULT_MODELS[provider] || 'gemini-3.6-flash';
+    const modelName = options?.model || DEFAULT_MODELS[provider] || 'qwen/qwen3.8-27b';
 
     switch (provider) {
       case 'google':

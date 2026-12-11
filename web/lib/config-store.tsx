@@ -33,7 +33,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
     placeholder: 'gsk_...',
     docUrl: 'https://console.groq.com/keys',
     models: [
-      { id: 'qwen/qwen3.6-27b', name: 'Qwen 3.6 27B', costDesc: 'Free tier / High efficiency & reasoning' },
+      { id: 'qwen/qwen3.8-27b', name: 'Qwen 3.8 27B', costDesc: 'Free tier (Recommended) / High efficiency & reasoning' },
       { id: 'llama-3.3-70b-versatile', name: 'Llama 3.3 70B Versatile', costDesc: 'Free tier / Fast LPU' },
       { id: 'llama-3.1-8b-instant', name: 'Llama 3.1 8B Instant', costDesc: 'Free tier / Ultra-low latency' },
       { id: 'mixtral-8x7b-32768', name: 'Mixtral 8x7B (32k)', costDesc: 'Free tier / MoE architecture' },
@@ -103,7 +103,7 @@ export const PROVIDER_CATALOG: Record<ProviderId, ProviderCatalogItem> = {
 };
 
 export const DEFAULT_TIER_MODELS: Record<Tier, TierModelSelection> = {
-  low: { provider: 'groq', model: 'qwen/qwen3.6-27b' },
+  low: { provider: 'groq', model: 'qwen/qwen3.8-27b' },
   medium: { provider: 'google', model: 'gemini-3.6-flash' },
   high: { provider: 'openai', model: 'gpt-5.5-pro' },
   high_alt: { provider: 'anthropic', model: 'claude-opus-4-8' },
@@ -167,7 +167,7 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Classifier Mode: 'rules' (weighted feature vector) vs 'llm' (Gemini Flash pre-classifier)
+  // Classifier Mode: 'rules' (weighted feature vector) vs 'llm' (Qwen 3.8 27B on Groq by default)
   const [classifierMode, setClassifierModeState] = useState<ClassifierMode>(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -199,19 +199,19 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
         // Ignore
       }
     }
-    return 'google';
+    return 'groq';
   });
 
   const [llmClassifierModel, setLlmClassifierModelState] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       try {
         const saved = localStorage.getItem(LOCAL_STORAGE_LLM_CLASSIFIER_MODEL);
-        if (saved) return saved;
+        if (saved) return saved === 'qwen/qwen3.6-27b' ? 'qwen/qwen3.8-27b' : saved;
       } catch {
         // Ignore
       }
     }
-    return 'gemini-3.6-flash';
+    return 'qwen/qwen3.8-27b';
   });
 
   const [llmClassifierApiKey, setLlmClassifierApiKeyState] = useState<string>(() => {
@@ -228,8 +228,9 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
 
   const setLlmClassifierProvider = useCallback((provider: ProviderId) => {
     setLlmClassifierProviderState(provider);
-    let defaultModel = 'gemini-3.6-flash';
-    if (provider === 'groq') defaultModel = 'llama-3.3-70b-versatile';
+    let defaultModel = 'qwen/qwen3.8-27b';
+    if (provider === 'google') defaultModel = 'gemini-3.6-flash';
+    if (provider === 'groq') defaultModel = 'qwen/qwen3.8-27b';
     if (provider === 'openai') defaultModel = 'gpt-4o-mini';
     if (provider === 'anthropic') defaultModel = 'claude-3-5-haiku';
     if (provider === 'deepseek') defaultModel = 'deepseek-chat';
@@ -270,7 +271,15 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== 'undefined') {
       try {
         const saved = localStorage.getItem(LOCAL_STORAGE_TIER_MODELS);
-        if (saved) return JSON.parse(saved);
+        if (saved) {
+          const parsed = JSON.parse(saved) as Record<Tier, TierModelSelection>;
+          for (const tier of Object.keys(parsed) as Tier[]) {
+            if (parsed[tier]?.model === 'qwen/qwen3.6-27b') {
+              parsed[tier] = { ...parsed[tier], model: 'qwen/qwen3.8-27b' };
+            }
+          }
+          return parsed;
+        }
       } catch {
         // Ignore
       }
